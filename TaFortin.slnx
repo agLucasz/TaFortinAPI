@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TaFortin.Api/TaFortin.Api.csproj" />
+    <Project Path="src/TaFortin.Application/TaFortin.Application.csproj" />
+    <Project Path="src/TaFortin.Domain/TaFortin.Domain.csproj" />
+    <Project Path="src/TaFortin.Infrastructure/TaFortin.Infrastructure.csproj" />
+    <Project Path="src/TaFortin.Shared/TaFortin.Shared.csproj" />
+  </Folder>
+</Solution>
