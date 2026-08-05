@@ -1,9 +1,13 @@
+using DnsClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TaFortin.Application.Common.Interfaces;
+using TaFortin.Infrastructure.ExternalServices.Email;
+using TaFortin.Infrastructure.ExternalServices.ViaCep;
 using TaFortin.Infrastructure.Persistence;
 using TaFortin.Infrastructure.Persistence.Repositories;
+using TaFortin.Shared.Settings;
 
 namespace TaFortin.Infrastructure.DependencyInjection
 {
@@ -17,6 +21,24 @@ namespace TaFortin.Infrastructure.DependencyInjection
                 options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IUserProfileRepository, UserProfileRepository>();
+
+            var viaCepSettings = configuration.GetSection(ViaCepSettings.SectionName).Get<ViaCepSettings>()
+                ?? new ViaCepSettings();
+
+            services.AddHttpClient<IViaCepService, ViaCepService>(client =>
+            {
+                client.BaseAddress = new Uri(viaCepSettings.BaseUrl);
+                client.Timeout = TimeSpan.FromSeconds(viaCepSettings.TimeoutInSeconds);
+            });
+
+            services.AddSingleton<ILookupClient>(_ => new LookupClient(new LookupClientOptions
+            {
+                UseCache = true,
+                Timeout = TimeSpan.FromSeconds(5)
+            }));
+
+            services.AddScoped<IEmailVerificationService, EmailVerificationService>();
 
             return services;
         }

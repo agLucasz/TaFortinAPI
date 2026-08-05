@@ -1,16 +1,23 @@
 using FluentValidation;
 using TaFortin.Application.Common.Interfaces;
 using TaFortin.Application.Users.Commands;
+using TaFortin.Shared.Extensions;
 
 namespace TaFortin.Application.Users.Validators
 {
     public abstract class UserProfileCommandValidatorBase<T> : AbstractValidator<T> where T : IUserProfileCommand
     {
-        private readonly IUserProfileRepository _userProfileRepository;
+        private const int ZipCodeLength = 8;
 
-        protected UserProfileCommandValidatorBase(IUserProfileRepository userProfileRepository)
+        private readonly IUserProfileRepository _userProfileRepository;
+        private readonly IViaCepService _viaCepService;
+
+        protected UserProfileCommandValidatorBase(
+            IUserProfileRepository userProfileRepository,
+            IViaCepService viaCepService)
         {
             _userProfileRepository = userProfileRepository;
+            _viaCepService = viaCepService;
 
             RuleFor(x => x.Document)
                 .NotEmpty()
@@ -36,10 +43,85 @@ namespace TaFortin.Application.Users.Validators
             RuleFor(x => x.CurrentWeight)
                 .GreaterThan(0)
                 .WithMessage("O peso atual deve ser maior que zero.");
+
+            RuleFor(x => x.ZipCode)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty()
+                .WithMessage("O CEP é obrigatório.")
+                .Must(HaveValidZipCodeFormat)
+                .WithMessage("O CEP deve conter 8 dígitos numéricos.");
+
+            RuleFor(x => x.Address)
+                .NotEmpty()
+                .WithMessage("O endereço é obrigatório.")
+                .MaximumLength(200);
+
+            RuleFor(x => x.Neighborhood)
+                .NotEmpty()
+                .WithMessage("O bairro é obrigatório.")
+                .MaximumLength(100);
+
+            RuleFor(x => x.City)
+                .NotEmpty()
+                .WithMessage("A cidade é obrigatória.")
+                .MaximumLength(100);
+
+            RuleFor(x => x.State)
+                .NotEmpty()
+                .WithMessage("O estado é obrigatório.")
+                .MaximumLength(50);
+
+            RuleFor(x => x)
+                .CustomAsync(ValidateAddressAsync)
+                .When(x => HaveValidZipCodeFormat(x.ZipCode));
         }
 
         // Create nao tem UserProfileId ainda; Update retorna o proprio id para nao colidir consigo mesmo na checagem de unicidade.
         protected abstract int? GetCurrentUserProfileId(T command);
+
+        private static bool HaveValidZipCodeFormat(string? zipCode)
+        {
+            return zipCode.OnlyDigits().Length == ZipCodeLength;
+        }
+
+        private async Task ValidateAddressAsync(T command, ValidationContext<T> context, CancellationToken cancellationToken)
+        {
+            var address = await _viaCepService.GetAddressByZipCodeAsync(command.ZipCode, cancellationToken);
+
+            if (address is null)
+            {
+                context.AddFailure(
+                    nameof(IUserProfileCommand.ZipCode),
+                    "O CEP informado não foi encontrado na base dos Correios.");
+
+                return;
+            }
+
+            if (!string.IsNullOrWhiteSpace(command.City) && !command.City.EqualsNormalized(address.City))
+            {
+                context.AddFailure(
+                    nameof(IUserProfileCommand.City),
+                    $"A cidade informada não corresponde ao CEP {command.ZipCode}. Esperado: '{address.City}'.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(command.State)
+                && !command.State.EqualsNormalized(address.State)
+                && !command.State.EqualsNormalized(address.StateName))
+            {
+                context.AddFailure(
+                    nameof(IUserProfileCommand.State),
+                    $"O estado informado não corresponde ao CEP {command.ZipCode}. Esperado: '{address.State}'.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(command.Neighborhood)
+                && !string.IsNullOrWhiteSpace(address.Neighborhood)
+                && !command.Neighborhood.EqualsNormalized(address.Neighborhood))
+            {
+                context.AddFailure(
+                    nameof(IUserProfileCommand.Neighborhood),
+                    $"O bairro informado não corresponde ao CEP {command.ZipCode}. Esperado: '{address.Neighborhood}'.");
+            }
+        }
 
         private async Task<bool> BeUniqueDocument(T command, string document, CancellationToken cancellationToken)
         {

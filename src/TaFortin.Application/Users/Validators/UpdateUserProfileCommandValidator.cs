@@ -6,8 +6,10 @@ namespace TaFortin.Application.Users.Validators
 {
     public class UpdateUserProfileCommandValidator : UserProfileCommandValidatorBase<UpdateUserProfileCommand>
     {
-        public UpdateUserProfileCommandValidator(IUserProfileRepository userProfileRepository)
-            : base(userProfileRepository)
+        public UpdateUserProfileCommandValidator(
+            IUserProfileRepository userProfileRepository,
+            IViaCepService viaCepService)
+            : base(userProfileRepository, viaCepService)
         {
             RuleFor(x => x.UserProfileId)
                 .GreaterThan(0);

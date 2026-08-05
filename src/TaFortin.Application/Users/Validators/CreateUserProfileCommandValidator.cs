@@ -5,8 +5,10 @@ namespace TaFortin.Application.Users.Validators
 {
     public class CreateUserProfileCommandValidator : UserProfileCommandValidatorBase<CreateUserProfileCommand>
     {
-        public CreateUserProfileCommandValidator(IUserProfileRepository userProfileRepository)
-            : base(userProfileRepository)
+        public CreateUserProfileCommandValidator(
+            IUserProfileRepository userProfileRepository,
+            IViaCepService viaCepService)
+            : base(userProfileRepository, viaCepService)
         {
         }
 
