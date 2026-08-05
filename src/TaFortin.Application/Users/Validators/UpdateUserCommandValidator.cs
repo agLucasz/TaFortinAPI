@@ -6,8 +6,10 @@ namespace TaFortin.Application.Users.Validators
 {
     public class UpdateUserCommandValidator : UserCommandValidatorBase<UpdateUserCommand>
     {
-        public UpdateUserCommandValidator(IUserRepository userRepository)
-            : base(userRepository)
+        public UpdateUserCommandValidator(
+            IUserRepository userRepository,
+            IEmailVerificationService emailVerificationService)
+            : base(userRepository, emailVerificationService)
         {
             RuleFor(x => x.UserId)
                 .GreaterThan(0);

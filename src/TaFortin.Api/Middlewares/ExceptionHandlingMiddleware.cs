@@ -47,6 +47,14 @@ namespace TaFortin.Api.Middlewares
                         status = StatusCodes.Status404NotFound
                     }),
 
+                ExternalServiceException externalServiceException => (
+                    StatusCodes.Status503ServiceUnavailable,
+                    (object)new
+                    {
+                        title = externalServiceException.Message,
+                        status = StatusCodes.Status503ServiceUnavailable
+                    }),
+
                 _ => (
                     StatusCodes.Status500InternalServerError,
                     (object)new
