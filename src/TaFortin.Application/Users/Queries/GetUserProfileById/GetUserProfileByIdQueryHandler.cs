@@ -1,0 +1,42 @@
+﻿using MediatR;
+using TaFortin.Application.Common.Exceptions;
+using TaFortin.Application.Common.Interfaces;
+using TaFortin.Application.Users.DTOs;
+using TaFortin.Domain.Entities;
+
+namespace TaFortin.Application.Users.Queries.GetUserProfileById
+{
+    public class GetUserProfileByIdQueryHandler : IRequestHandler<GetUserProfileByIdQuery, UserProfileDto>
+    {
+        private readonly IUserProfileRepository _userProfileRepository;
+        public GetUserProfileByIdQueryHandler(IUserProfileRepository userProfileRepository)
+        {
+            _userProfileRepository = userProfileRepository;
+        }
+
+        public async Task<UserProfileDto> Handle(GetUserProfileByIdQuery request, CancellationToken cancellationToken)
+        {
+            var userProfile = await _userProfileRepository.GetByIdAsync(request.UserProfileId, cancellationToken);
+            if (userProfile is null)
+            {
+                throw new NotFoundException(nameof(UserProfile), request.UserProfileId);
+            }
+            return new UserProfileDto
+            {
+                UserId = userProfile.UserId,
+                UserProfileId = userProfile.UserProfileId,
+                Document = userProfile.Document,
+                PhoneNumber = userProfile.PhoneNumber,
+                Address = userProfile.Address,
+                Neighborhood = userProfile.Neighborhood,
+                ZipCode = userProfile.ZipCode,
+                City = userProfile.City,
+                State = userProfile.State,
+                Gender = userProfile.Gender,
+                ActivityLevel = userProfile.ActivityLevel,
+                Goal = userProfile.Goal,
+                CreatedDate = userProfile.CreatedDate
+            };
+        }
+    }
+}
