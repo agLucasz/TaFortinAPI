@@ -7,5 +7,10 @@ namespace TaFortin.Application.Users.Commands
         DateTime BirthDate { get; }
         int Height { get; }
         int CurrentWeight { get; }
+        string Address { get; }
+        string Neighborhood { get; }
+        string ZipCode { get; }
+        string City { get; }
+        string State { get; }
     }
 }
