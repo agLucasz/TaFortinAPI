@@ -4,7 +4,6 @@
     {
         public int UserProfileId { get; set; }
         public int UserId { get; set; }
-        public User User { get; set; } = null!;
         public string Document { get; set; } = string.Empty;
         public string PhoneNumber { get; set; } = string.Empty;
         public DateTime BirthDate { get; set; }

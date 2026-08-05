@@ -1,0 +1,11 @@
+namespace TaFortin.Application.Users.Commands
+{
+    public interface IUserProfileCommand
+    {
+        string Document { get; }
+        string PhoneNumber { get; }
+        DateTime BirthDate { get; }
+        int Height { get; }
+        int CurrentWeight { get; }
+    }
+}
