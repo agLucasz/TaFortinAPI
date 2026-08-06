@@ -2,6 +2,7 @@ namespace TaFortin.Application.Users.Commands
 {
     public interface IUserProfileCommand
     {
+        int UserId { get; }
         string Document { get; }
         string PhoneNumber { get; }
         DateTime BirthDate { get; }

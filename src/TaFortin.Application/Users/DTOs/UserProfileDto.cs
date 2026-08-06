@@ -1,4 +1,4 @@
-﻿using TaFortin.Domain.Entities;
+﻿using TaFortin.Domain.Enums;
 
 namespace TaFortin.Application.Users.DTOs
 {

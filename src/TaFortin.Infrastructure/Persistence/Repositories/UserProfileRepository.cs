@@ -43,6 +43,11 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             return _context.UserProfiles.FirstOrDefaultAsync(u => u.UserProfileId == id, cancellationToken);
         }
 
+        public Task<UserProfile?> GetByUserIdAsync(int userId, CancellationToken cancellationToken = default)
+        {
+            return _context.UserProfiles.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken);
+        }
+
         public async Task<IEnumerable<UserProfile>> GetAllAsync(CancellationToken cancellationToken = default)
         {
             return await _context.UserProfiles.ToListAsync(cancellationToken);

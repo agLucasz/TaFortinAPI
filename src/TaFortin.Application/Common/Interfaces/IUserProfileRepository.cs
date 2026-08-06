@@ -9,6 +9,7 @@ namespace TaFortin.Application.Common.Interfaces
         Task DeleteAsync(int id, CancellationToken cancellationToken = default);
 
         Task<UserProfile?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+        Task<UserProfile?> GetByUserIdAsync(int userId, CancellationToken cancellationToken = default);
         Task<IEnumerable<UserProfile>> GetAllAsync(CancellationToken cancellationToken = default);
         Task<UserProfile?> GetByPhoneNumberAsync(string phoneNumber, CancellationToken cancellationToken = default);
         Task<UserProfile?> GetByDocumentAsync(string document, CancellationToken cancellationToken = default);

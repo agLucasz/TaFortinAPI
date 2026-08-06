@@ -25,7 +25,7 @@ namespace TaFortin.Application.Users.Commands.UpdateUserProfile
             }
 
             var userProfile = await _userProfileRepository.GetByIdAsync(request.UserProfileId, cancellationToken);
-            if (userProfile == null)
+            if (userProfile == null || userProfile.UserId != request.UserId)
             {
                 throw new NotFoundException(nameof(UserProfile), request.UserProfileId);
             }

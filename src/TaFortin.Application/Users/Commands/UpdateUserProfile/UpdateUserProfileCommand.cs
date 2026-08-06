@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using TaFortin.Application.Users.DTOs;
-using TaFortin.Domain.Entities;
+using TaFortin.Domain.Enums;
 
 namespace TaFortin.Application.Users.Commands.UpdateUserProfile
 {

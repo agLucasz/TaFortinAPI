@@ -19,6 +19,11 @@ namespace TaFortin.Application.Users.Validators
             _userProfileRepository = userProfileRepository;
             _viaCepService = viaCepService;
 
+            RuleFor(x => x.UserId)
+                .GreaterThan(0)
+                .MustAsync(HaveNoOtherProfile)
+                .WithMessage("Este usuário já possui um perfil cadastrado.");
+
             RuleFor(x => x.Document)
                 .NotEmpty()
                 .Length(11)
@@ -121,6 +126,12 @@ namespace TaFortin.Application.Users.Validators
                     nameof(IUserProfileCommand.Neighborhood),
                     $"O bairro informado não corresponde ao CEP {command.ZipCode}. Esperado: '{address.Neighborhood}'.");
             }
+        }
+
+        private async Task<bool> HaveNoOtherProfile(T command, int userId, CancellationToken cancellationToken)
+        {
+            var existing = await _userProfileRepository.GetByUserIdAsync(userId, cancellationToken);
+            return existing is null || existing.UserProfileId == GetCurrentUserProfileId(command);
         }
 
         private async Task<bool> BeUniqueDocument(T command, string document, CancellationToken cancellationToken)

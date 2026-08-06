@@ -21,7 +21,8 @@ namespace TaFortin.Infrastructure.Persistence.Configurations
                 .HasMaxLength(20);
 
             builder.Property(u => u.BirthDate)
-                .IsRequired();
+                .IsRequired()
+                .HasColumnType("date");
 
             builder.Property(u => u.Height)
                 .IsRequired();
@@ -60,6 +61,14 @@ namespace TaFortin.Infrastructure.Persistence.Configurations
 
             builder.Property(u => u.CreatedDate)
                 .IsRequired();
+
+            builder.HasIndex(u => u.UserId)
+                .IsUnique();
+
+            builder.HasOne<User>()
+                .WithOne()
+                .HasForeignKey<UserProfile>(u => u.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

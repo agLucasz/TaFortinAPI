@@ -1,4 +1,6 @@
-﻿namespace TaFortin.Domain.Entities
+using TaFortin.Domain.Enums;
+
+namespace TaFortin.Domain.Entities
 {
     public class UserProfile
     {
@@ -15,33 +17,9 @@
         public string City { get; set; } = string.Empty;
         public string State { get; set; } = string.Empty;
         public Gender Gender { get; set; }
-        public ActivityLevel ActivityLevel { get; set; } 
+        public ActivityLevel ActivityLevel { get; set; }
         public Goal Goal { get; set; }
 
         public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
-    }
-
-    public enum Gender
-    {
-        Male = 1,
-        Female = 2,
-        Other = 3   
-    }
-
-    public enum ActivityLevel
-    {
-        Sedentary = 1,
-        LightlyActive = 2,
-        ModeratelyActive = 3,
-        VeryActive = 4,
-        ExtraActive = 5
-    }
-
-    public enum Goal
-    {
-        LoseWeight = 1,
-        GainMuscle = 2,
-        Maintain = 3,
-        ImproveFitness = 4
     }
 }
