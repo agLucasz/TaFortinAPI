@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using TaFortin.Application.Common.Interfaces;
 using TaFortin.Infrastructure.ExternalServices.Email;
 using TaFortin.Infrastructure.ExternalServices.ViaCep;
+using TaFortin.Infrastructure.ExternalServices.Wger;
 using TaFortin.Infrastructure.Persistence;
 using TaFortin.Infrastructure.Persistence.Repositories;
 using TaFortin.Shared.Settings;
@@ -22,6 +23,7 @@ namespace TaFortin.Infrastructure.DependencyInjection
 
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IUserProfileRepository, UserProfileRepository>();
+            services.AddScoped<IExerciseRepository, ExerciseRepository>();
 
             var viaCepSettings = configuration.GetSection(ViaCepSettings.SectionName).Get<ViaCepSettings>()
                 ?? new ViaCepSettings();
@@ -30,6 +32,13 @@ namespace TaFortin.Infrastructure.DependencyInjection
             {
                 client.BaseAddress = new Uri(viaCepSettings.BaseUrl);
                 client.Timeout = TimeSpan.FromSeconds(viaCepSettings.TimeoutInSeconds);
+            });
+
+            var wgerSettings = configuration.GetSection(WgerSettings.SectionName).Get<WgerSettings>() ?? new WgerSettings();
+            services.AddHttpClient<IWgerService, WgerService>(client =>
+            {
+                client.BaseAddress = new Uri(wgerSettings.BaseUrl);
+                client.Timeout = TimeSpan.FromSeconds(wgerSettings.TimeoutInSeconds);
             });
 
             services.AddSingleton<ILookupClient>(_ => new LookupClient(new LookupClientOptions
