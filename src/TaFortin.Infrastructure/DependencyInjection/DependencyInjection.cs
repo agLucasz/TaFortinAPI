@@ -56,6 +56,12 @@ namespace TaFortin.Infrastructure.DependencyInjection
             services.AddSingleton(passwordSettings);
             services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 
+            var jwtSettings = configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>()
+                ?? new JwtSettings();
+
+            services.AddSingleton(jwtSettings);
+            services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+
             return services;
         }
     }

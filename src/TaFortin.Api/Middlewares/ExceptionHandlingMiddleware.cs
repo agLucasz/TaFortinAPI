@@ -47,6 +47,14 @@ namespace TaFortin.Api.Middlewares
                         status = StatusCodes.Status404NotFound
                     }),
 
+                UnauthorizedException unauthorizedException => (
+                    StatusCodes.Status401Unauthorized,
+                    (object)new
+                    {
+                        title = unauthorizedException.Message,
+                        status = StatusCodes.Status401Unauthorized
+                    }),
+
                 ExternalServiceException externalServiceException => (
                     StatusCodes.Status503ServiceUnavailable,
                     (object)new
