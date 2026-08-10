@@ -30,7 +30,6 @@ namespace TaFortin.Application.Users.Validators
                 .WithMessage("O domínio do email informado não existe ou não está apto a receber emails.");
         }
 
-        // Create nao tem UserId ainda; Update retorna o proprio id para nao colidir consigo mesmo na checagem de unicidade.
         protected abstract int? GetCurrentUserId(T command);
 
         private async Task<bool> BeUniqueEmail(T command, string email, CancellationToken cancellationToken)

@@ -1,5 +1,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using TaFortin.Application.Users.Commands.ChangePassword;
 using TaFortin.Application.Users.Commands.CreateUser;
 using TaFortin.Application.Users.Commands.DeleteUser;
 using TaFortin.Application.Users.Commands.UpdateUser;
@@ -58,6 +59,20 @@ namespace TaFortin.Api.Controllers
             command.UserId = id;
             var user = await _mediator.Send(command, cancellationToken);
             return Ok(user);
+        }
+
+        [HttpPut("{id:int}/password")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> ChangePassword(
+            int id,
+            [FromBody] ChangePasswordCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.UserId = id;
+            await _mediator.Send(command, cancellationToken);
+            return NoContent();
         }
 
         [HttpDelete("{id:int}")]

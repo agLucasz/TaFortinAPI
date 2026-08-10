@@ -81,7 +81,6 @@ namespace TaFortin.Application.Users.Validators
                 .When(x => HaveValidZipCodeFormat(x.ZipCode));
         }
 
-        // Create nao tem UserProfileId ainda; Update retorna o proprio id para nao colidir consigo mesmo na checagem de unicidade.
         protected abstract int? GetCurrentUserProfileId(T command);
 
         private static bool HaveValidZipCodeFormat(string? zipCode)
