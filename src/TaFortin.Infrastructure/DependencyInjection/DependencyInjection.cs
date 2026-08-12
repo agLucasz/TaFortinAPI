@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TaFortin.Application.Common.Interfaces;
+using TaFortin.Infrastructure.BackgroundServices;
 using TaFortin.Infrastructure.ExternalServices.Email;
 using TaFortin.Infrastructure.ExternalServices.ViaCep;
 using TaFortin.Infrastructure.ExternalServices.Wger;
@@ -48,6 +49,7 @@ namespace TaFortin.Infrastructure.DependencyInjection
             }));
 
             services.AddScoped<IEmailVerificationService, EmailVerificationService>();
+            services.AddHostedService<ExerciseSyncBackgroundService>();
 
             return services;
         }

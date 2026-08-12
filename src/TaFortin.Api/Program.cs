@@ -1,7 +1,5 @@
-using MediatR;
 using TaFortin.Api.Extensions;
 using TaFortin.Application;
-using TaFortin.Application.Exercises.Commands.SyncExercisesFromWger;
 using TaFortin.Infrastructure.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,10 +15,5 @@ app.UseExceptionHandling();
 app.UseHttpsRedirection();
 
 app.MapControllers();
-app.MapPost("/test/wger-sync", async (IMediator mediator, CancellationToken ct) =>
-{
-    var synced = await mediator.Send(new SyncExercisesFromWgerCommand(), ct);
-    return Results.Ok(new { synced });
-});
 
 app.Run();
