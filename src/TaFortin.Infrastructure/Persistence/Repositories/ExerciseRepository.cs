@@ -21,6 +21,18 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
                 cancellationToken);
         }
 
+        public async Task<IEnumerable<Exercise>> GetAllAsync(MuscleGroup? group = null, CancellationToken cancellationToken = default)
+        {
+            var query = _context.Exercises.Where(e => e.Active);
+
+            if (group.HasValue)
+            {
+                query = query.Where(e => e.MuscleGroup == group.Value);
+            }
+
+            return await query.ToListAsync(cancellationToken);
+        }
+
         public async Task AddAsync(Exercise exercise, CancellationToken cancellationToken = default)
         {
             await _context.Exercises.AddAsync(exercise, cancellationToken);
