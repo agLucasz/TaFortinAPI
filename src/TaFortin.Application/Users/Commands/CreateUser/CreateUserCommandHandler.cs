@@ -8,10 +8,12 @@ namespace TaFortin.Application.Users.Commands.CreateUser
     public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, UserDto>
     {
         private readonly IUserRepository _userRepository;
+        private readonly IPasswordHasher _passwordHasher;
 
-        public CreateUserCommandHandler(IUserRepository userRepository)
+        public CreateUserCommandHandler(IUserRepository userRepository, IPasswordHasher passwordHasher)
         {
             _userRepository = userRepository;
+            _passwordHasher = passwordHasher;
         }
 
         public async Task<UserDto> Handle(CreateUserCommand request, CancellationToken cancellationToken)
@@ -20,7 +22,7 @@ namespace TaFortin.Application.Users.Commands.CreateUser
             {
                 Name = request.Name,
                 Email = request.Email,
-                Password = request.Password
+                Password = _passwordHasher.Hash(request.Password)
             };
 
             var created = await _userRepository.CreateAsync(user, cancellationToken);

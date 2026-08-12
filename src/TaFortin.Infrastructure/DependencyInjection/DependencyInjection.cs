@@ -9,6 +9,7 @@ using TaFortin.Infrastructure.ExternalServices.ViaCep;
 using TaFortin.Infrastructure.ExternalServices.Wger;
 using TaFortin.Infrastructure.Persistence;
 using TaFortin.Infrastructure.Persistence.Repositories;
+using TaFortin.Infrastructure.Security;
 using TaFortin.Shared.Settings;
 
 namespace TaFortin.Infrastructure.DependencyInjection
@@ -50,6 +51,12 @@ namespace TaFortin.Infrastructure.DependencyInjection
 
             services.AddScoped<IEmailVerificationService, EmailVerificationService>();
             services.AddHostedService<ExerciseSyncBackgroundService>();
+
+            var passwordSettings = configuration.GetSection(PasswordSettings.SectionName).Get<PasswordSettings>()
+                ?? new PasswordSettings();
+
+            services.AddSingleton(passwordSettings);
+            services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 
             return services;
         }
