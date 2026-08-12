@@ -1,6 +1,8 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using TaFortin.Domain.Enums;
+using TaFortin.Shared.Auth;
 using TaFortin.Shared.Settings;
 
 namespace TaFortin.Api.Extensions
@@ -53,7 +55,19 @@ namespace TaFortin.Api.Extensions
                     };
                 });
 
-            services.AddAuthorization();
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy(AuthConstants.PremiumPolicy, policy =>
+                    policy.RequireClaim(
+                        AuthConstants.PlanClaim,
+                        nameof(SubscriptionPlan.Premium),
+                        nameof(SubscriptionPlan.PremiumPlus)));
+
+                options.AddPolicy(AuthConstants.PremiumPlusPolicy, policy =>
+                    policy.RequireClaim(
+                        AuthConstants.PlanClaim,
+                        nameof(SubscriptionPlan.PremiumPlus)));
+            });
 
             return services;
         }
