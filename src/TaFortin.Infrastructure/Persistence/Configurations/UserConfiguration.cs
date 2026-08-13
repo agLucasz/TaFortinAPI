@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TaFortin.Domain.Entities;
+using TaFortin.Domain.Enums;
 
 namespace TaFortin.Infrastructure.Persistence.Configurations
 {
@@ -22,6 +23,11 @@ namespace TaFortin.Infrastructure.Persistence.Configurations
 
             builder.Property(u => u.Password)
                 .IsRequired();
+
+            builder.Property(u => u.Plan)
+                .IsRequired()
+                .HasDefaultValue(SubscriptionPlan.Free)
+                .HasSentinel(default);
 
             builder.Property(u => u.Active)
                 .IsRequired();

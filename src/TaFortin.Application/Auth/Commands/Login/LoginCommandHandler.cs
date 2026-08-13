@@ -43,7 +43,8 @@ namespace TaFortin.Application.Auth.Commands.Login
                 ExpiresAt = accessToken.ExpiresAt,
                 UserId = user.UserId,
                 Name = user.Name,
-                Email = user.Email
+                Email = user.Email,
+                Plan = user.Plan.ToString()
             };
         }
     }

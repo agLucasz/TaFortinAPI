@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using TaFortin.Application.Common.Interfaces;
 using TaFortin.Application.Common.Models;
 using TaFortin.Domain.Entities;
+using TaFortin.Shared.Auth;
 using TaFortin.Shared.Settings;
 
 namespace TaFortin.Infrastructure.Security
@@ -27,7 +28,8 @@ namespace TaFortin.Infrastructure.Security
             {
                 new(JwtRegisteredClaimNames.Sub, user.UserId.ToString()),
                 new(JwtRegisteredClaimNames.Email, user.Email),
-                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new(AuthConstants.PlanClaim, user.Plan.ToString())
             };
 
             var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.SecretKey));
