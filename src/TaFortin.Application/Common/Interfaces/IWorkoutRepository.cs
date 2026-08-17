@@ -12,6 +12,10 @@ namespace TaFortin.Application.Common.Interfaces
 
         Task<(Workout Workout, IReadOnlyList<(WorkoutExercise Exercise, IReadOnlyList<WorkoutSet> Sets)> Exercises)?> GetByIdAsync(int workoutId, CancellationToken cancellationToken = default);
 
-        Task<IReadOnlyList<(Workout Workout, IReadOnlyList<(WorkoutExercise Exercise, IReadOnlyList<WorkoutSet> Sets)> Exercises)>> GetByUserAsync(int userId, CancellationToken cancellationToken = default);
+        Task<IReadOnlyList<(Workout Workout, IReadOnlyList<(WorkoutExercise Exercise, IReadOnlyList<WorkoutSet> Sets)> Exercises)>> GetByUserAsync(
+            int userId,
+            int pageNumber = 1,
+            int pageSize = 20,
+            CancellationToken cancellationToken = default);
     }
 }

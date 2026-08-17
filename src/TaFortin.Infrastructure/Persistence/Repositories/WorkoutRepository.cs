@@ -48,7 +48,7 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             IReadOnlyList<(WorkoutExercise Exercise, IReadOnlyList<WorkoutSet> Sets)> exercises,
             CancellationToken cancellationToken = default)
         {
-            var existing = await _context.Workouts.FirstOrDefaultAsync(w => w.WorkoutId == workout.WorkoutId, cancellationToken);
+            var existing = await _context.Workouts.FirstOrDefaultAsync(w => w.WorkoutId == workout.WorkoutId && w.Active, cancellationToken);
 
             if (existing is null)
             {
@@ -114,7 +114,9 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             int workoutId,
             CancellationToken cancellationToken = default)
         {
-            var workout = await _context.Workouts.FirstOrDefaultAsync(w => w.WorkoutId == workoutId && w.Active, cancellationToken);
+            var workout = await _context.Workouts
+                .AsNoTracking()
+                .FirstOrDefaultAsync(w => w.WorkoutId == workoutId && w.Active, cancellationToken);
 
             if (workout is null)
             {
@@ -131,10 +133,16 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
 
         public async Task<IReadOnlyList<(Workout Workout, IReadOnlyList<(WorkoutExercise Exercise, IReadOnlyList<WorkoutSet> Sets)> Exercises)>> GetByUserAsync(
             int userId,
+            int pageNumber = 1,
+            int pageSize = 20,
             CancellationToken cancellationToken = default)
         {
             var workouts = await _context.Workouts
+                .AsNoTracking()
                 .Where(w => w.UserId == userId && w.Active)
+                .OrderByDescending(w => w.WorkoutId)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync(cancellationToken);
 
             var exerciseTrees = await LoadExerciseTreesAsync(
@@ -155,12 +163,14 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             CancellationToken cancellationToken)
         {
             var exercises = await _context.WorkoutExercises
+                .AsNoTracking()
                 .Where(e => workoutIds.Contains(e.WorkoutId))
                 .ToListAsync(cancellationToken);
 
             var exerciseIds = exercises.Select(e => e.WorkoutExerciseId).ToList();
 
             var sets = await _context.WorkoutSets
+                .AsNoTracking()
                 .Where(s => exerciseIds.Contains(s.WorkoutExerciseId))
                 .ToListAsync(cancellationToken);
 

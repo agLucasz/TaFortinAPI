@@ -69,7 +69,9 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             int workoutSessionId,
             CancellationToken cancellationToken = default)
         {
-            var session = await _context.WorkoutSessions.FirstOrDefaultAsync(s => s.WorkoutSessionId == workoutSessionId, cancellationToken);
+            var session = await _context.WorkoutSessions
+                .AsNoTracking()
+                .FirstOrDefaultAsync(s => s.WorkoutSessionId == workoutSessionId, cancellationToken);
 
             if (session is null)
             {
@@ -89,6 +91,7 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             CancellationToken cancellationToken = default)
         {
             var sessions = await _context.WorkoutSessions
+                .AsNoTracking()
                 .Where(s => s.UserId == userId)
                 .ToListAsync(cancellationToken);
 
@@ -110,12 +113,14 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             CancellationToken cancellationToken)
         {
             var exercises = await _context.WorkoutSessionExercises
+                .AsNoTracking()
                 .Where(e => sessionIds.Contains(e.WorkoutSessionId))
                 .ToListAsync(cancellationToken);
 
             var exerciseIds = exercises.Select(e => e.WorkoutSessionExerciseId).ToList();
 
             var sets = await _context.WorkoutSessionSets
+                .AsNoTracking()
                 .Where(s => exerciseIds.Contains(s.WorkoutSessionExerciseId))
                 .ToListAsync(cancellationToken);
 

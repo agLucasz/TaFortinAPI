@@ -1,4 +1,3 @@
-using System.IdentityModel.Tokens.Jwt;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +13,7 @@ namespace TaFortin.Api.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
-    public class WorkoutSessionsController : ControllerBase
+    public class WorkoutSessionsController : ApiControllerBase
     {
         private readonly IMediator _mediator;
 
@@ -85,12 +84,6 @@ namespace TaFortin.Api.Controllers
                 cancellationToken);
 
             return Ok(session);
-        }
-
-        private int GetUserId()
-        {
-            var subject = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
-            return int.Parse(subject!);
         }
     }
 }

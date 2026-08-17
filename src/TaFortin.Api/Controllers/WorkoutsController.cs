@@ -1,4 +1,3 @@
-using System.IdentityModel.Tokens.Jwt;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +13,7 @@ namespace TaFortin.Api.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
-    public class WorkoutsController : ControllerBase
+    public class WorkoutsController : ApiControllerBase
     {
         private readonly IMediator _mediator;
 
@@ -50,9 +49,15 @@ namespace TaFortin.Api.Controllers
         [HttpGet]
         [ProducesResponseType(typeof(IEnumerable<WorkoutDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult<IEnumerable<WorkoutDto>>> GetMine(CancellationToken cancellationToken)
+        public async Task<ActionResult<IEnumerable<WorkoutDto>>> GetMine(
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20,
+            CancellationToken cancellationToken = default)
         {
-            var workouts = await _mediator.Send(new GetWorkoutsByUserQuery { UserId = GetUserId() }, cancellationToken);
+            var workouts = await _mediator.Send(
+                new GetWorkoutsByUserQuery { UserId = GetUserId(), PageNumber = pageNumber, PageSize = pageSize },
+                cancellationToken);
+
             return Ok(workouts);
         }
 
@@ -80,12 +85,6 @@ namespace TaFortin.Api.Controllers
         {
             await _mediator.Send(new DeleteWorkoutCommand { WorkoutId = id, UserId = GetUserId() }, cancellationToken);
             return NoContent();
-        }
-
-        private int GetUserId()
-        {
-            var subject = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
-            return int.Parse(subject!);
         }
     }
 }

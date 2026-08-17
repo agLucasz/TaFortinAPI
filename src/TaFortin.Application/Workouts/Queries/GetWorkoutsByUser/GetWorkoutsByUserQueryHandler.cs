@@ -15,7 +15,11 @@ namespace TaFortin.Application.Workouts.Queries.GetWorkoutsByUser
 
         public async Task<IEnumerable<WorkoutDto>> Handle(GetWorkoutsByUserQuery request, CancellationToken cancellationToken)
         {
-            var workouts = await _workoutRepository.GetByUserAsync(request.UserId, cancellationToken);
+            var workouts = await _workoutRepository.GetByUserAsync(
+                request.UserId,
+                request.PageNumber,
+                request.PageSize,
+                cancellationToken);
 
             return workouts.Select(item => new WorkoutDto
             {

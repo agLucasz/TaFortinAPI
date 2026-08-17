@@ -5,10 +5,10 @@ using TaFortin.Domain.Entities;
 
 namespace TaFortin.Application.Workouts.Commands.DeleteWorkout
 {
-    public class DeleteWorkoutDeleteCommandHandler : IRequestHandler<DeleteWorkoutCommand>
+    public class DeleteWorkoutCommandHandler : IRequestHandler<DeleteWorkoutCommand>
     {
         private readonly IWorkoutRepository _workoutRepository;
-        public DeleteWorkoutDeleteCommandHandler(IWorkoutRepository workoutRepository)
+        public DeleteWorkoutCommandHandler(IWorkoutRepository workoutRepository)
         {
             _workoutRepository = workoutRepository;
         }
