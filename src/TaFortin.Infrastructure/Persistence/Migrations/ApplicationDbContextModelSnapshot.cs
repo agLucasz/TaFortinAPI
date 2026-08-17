@@ -187,11 +187,263 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                     b.ToTable("UserProfiles", (string)null);
                 });
 
+            modelBuilder.Entity("TaFortin.Domain.Entities.Workout", b =>
+                {
+                    b.Property<int>("WorkoutId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("WorkoutId"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("WorkoutId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Workouts", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutExercise", b =>
+                {
+                    b.Property<int>("WorkoutExerciseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("WorkoutExerciseId"));
+
+                    b.Property<int>("ExerciseId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WorkoutId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("WorkoutExerciseId");
+
+                    b.HasIndex("ExerciseId");
+
+                    b.HasIndex("WorkoutId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("WorkoutExercises", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSession", b =>
+                {
+                    b.Property<int>("WorkoutSessionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("WorkoutSessionId"));
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WorkoutId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("WorkoutSessionId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("WorkoutId");
+
+                    b.ToTable("WorkoutSessions", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSessionExercise", b =>
+                {
+                    b.Property<int>("WorkoutSessionExerciseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("WorkoutSessionExerciseId"));
+
+                    b.Property<int>("ExerciseId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Sequence")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WorkoutSessionId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("WorkoutSessionExerciseId");
+
+                    b.HasIndex("ExerciseId");
+
+                    b.HasIndex("WorkoutSessionId", "Sequence")
+                        .IsUnique();
+
+                    b.ToTable("WorkoutSessionExercises", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSessionSet", b =>
+                {
+                    b.Property<int>("WorkoutSessionSetId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("WorkoutSessionSetId"));
+
+                    b.Property<int>("ActualReps")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("ActualWeight")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("numeric(6,2)");
+
+                    b.Property<int>("SetNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("WorkoutSessionExerciseId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("WorkoutSessionSetId");
+
+                    b.HasIndex("WorkoutSessionExerciseId", "SetNumber")
+                        .IsUnique();
+
+                    b.ToTable("WorkoutSessionSets", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSet", b =>
+                {
+                    b.Property<int>("WorkoutSetId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("WorkoutSetId"));
+
+                    b.Property<int>("Reps")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RestDuration")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SetNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("TargetWeight")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("numeric(6,2)");
+
+                    b.Property<int>("WorkoutExerciseId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("WorkoutSetId");
+
+                    b.HasIndex("WorkoutExerciseId", "SetNumber")
+                        .IsUnique();
+
+                    b.ToTable("WorkoutSets", (string)null);
+                });
+
             modelBuilder.Entity("TaFortin.Domain.Entities.UserProfile", b =>
                 {
                     b.HasOne("TaFortin.Domain.Entities.User", null)
                         .WithOne()
                         .HasForeignKey("TaFortin.Domain.Entities.UserProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.Workout", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutExercise", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.Exercise", null)
+                        .WithMany()
+                        .HasForeignKey("ExerciseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TaFortin.Domain.Entities.Workout", null)
+                        .WithMany()
+                        .HasForeignKey("WorkoutId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSession", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TaFortin.Domain.Entities.Workout", null)
+                        .WithMany()
+                        .HasForeignKey("WorkoutId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSessionExercise", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.Exercise", null)
+                        .WithMany()
+                        .HasForeignKey("ExerciseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TaFortin.Domain.Entities.WorkoutSession", null)
+                        .WithMany()
+                        .HasForeignKey("WorkoutSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSessionSet", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.WorkoutSessionExercise", null)
+                        .WithMany()
+                        .HasForeignKey("WorkoutSessionExerciseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WorkoutSet", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.WorkoutExercise", null)
+                        .WithMany()
+                        .HasForeignKey("WorkoutExerciseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
