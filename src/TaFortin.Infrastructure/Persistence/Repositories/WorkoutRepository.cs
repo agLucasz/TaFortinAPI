@@ -98,16 +98,16 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
 
         public async Task InactivateAsync(int workoutId, CancellationToken cancellationToken = default)
         {
-            var workout = await _context.Workouts.FindAsync(workoutId, cancellationToken);
+            var workout = await _context.Workouts.FirstOrDefaultAsync(w => w.WorkoutId == workoutId, cancellationToken);
 
-            if(workout == null)
+            if (workout is null)
             {
                 return;
             }
 
             workout.Active = false;
 
-            await _context.SaveChangesAsync(cancellationToken);   
+            await _context.SaveChangesAsync(cancellationToken);
         }
 
         public async Task<(Workout Workout, IReadOnlyList<(WorkoutExercise Exercise, IReadOnlyList<WorkoutSet> Sets)> Exercises)?> GetByIdAsync(
