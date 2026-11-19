@@ -26,11 +26,15 @@ var app = builder.Build();
 
 app.UseExceptionHandling();
 
-app.UseHttpsRedirection();
-
 if (app.Environment.IsDevelopment())
 {
+    // CORS antes de qualquer redirect: o preflight (OPTIONS) não pode receber 307.
+    // Em dev o front (web e emulador Android em 10.0.2.2) consome a API via HTTP.
     app.UseCors("DevCors");
+}
+else
+{
+    app.UseHttpsRedirection();
 }
 
 app.UseAuthentication();

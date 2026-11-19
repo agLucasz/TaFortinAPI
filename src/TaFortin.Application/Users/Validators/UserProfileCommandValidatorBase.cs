@@ -76,6 +76,18 @@ namespace TaFortin.Application.Users.Validators
                 .WithMessage("O estado é obrigatório.")
                 .MaximumLength(50);
 
+            RuleFor(x => x.Gender)
+                .IsInEnum()
+                .WithMessage("Selecione o gênero.");
+
+            RuleFor(x => x.ActivityLevel)
+                .IsInEnum()
+                .WithMessage("Selecione o nível de atividade.");
+
+            RuleFor(x => x.Goal)
+                .IsInEnum()
+                .WithMessage("Selecione o objetivo.");
+
             RuleFor(x => x)
                 .CustomAsync(ValidateAddressAsync)
                 .When(x => HaveValidZipCodeFormat(x.ZipCode));

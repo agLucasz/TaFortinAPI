@@ -1,3 +1,5 @@
+using TaFortin.Domain.Enums;
+
 namespace TaFortin.Application.Users.Commands
 {
     public interface IUserProfileCommand
@@ -13,5 +15,8 @@ namespace TaFortin.Application.Users.Commands
         string ZipCode { get; }
         string City { get; }
         string State { get; }
+        Gender Gender { get; }
+        ActivityLevel ActivityLevel { get; }
+        Goal Goal { get; }
     }
 }

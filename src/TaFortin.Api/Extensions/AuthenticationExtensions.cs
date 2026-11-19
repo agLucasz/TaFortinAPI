@@ -71,5 +71,5 @@ namespace TaFortin.Api.Extensions
 
             return services;
         }
-    }
+    } 
 }
