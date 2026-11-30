@@ -1,0 +1,16 @@
+using MediatR;
+using TaFortin.Application.Nutrition.DTOs;
+
+namespace TaFortin.Application.Nutrition.Commands.CreateMealPlan
+{
+    public class CreateMealPlanCommand : IRequest<MealPlanDto>, IMealPlanCommand
+    {
+        public int UserId { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public int CalorieTarget { get; set; }
+        public int ProteinTarget { get; set; }
+        public int CarbohydrateTarget { get; set; }
+        public int FatTarget { get; set; }
+        public List<CreateMealPlanMealItemCommand> Meals { get; set; } = new();
+    }
+}

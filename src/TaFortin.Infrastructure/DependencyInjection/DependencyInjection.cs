@@ -28,6 +28,9 @@ namespace TaFortin.Infrastructure.DependencyInjection
             services.AddScoped<IExerciseRepository, ExerciseRepository>();
             services.AddScoped<IWorkoutRepository, WorkoutRepository>();
             services.AddScoped<IWorkoutSessionRepository, WorkoutSessionRepository>();
+            services.AddScoped<IFoodRepository, FoodRepository>();
+            services.AddScoped<IMealPlanRepository, MealPlanRepository>();
+            services.AddScoped<IFoodLogRepository, FoodLogRepository>();
 
             var viaCepSettings = configuration.GetSection(ViaCepSettings.SectionName).Get<ViaCepSettings>()
                 ?? new ViaCepSettings();

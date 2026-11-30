@@ -71,6 +71,870 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                     b.ToTable("Exercises", (string)null);
                 });
 
+            modelBuilder.Entity("TaFortin.Domain.Entities.Food", b =>
+                {
+                    b.Property<int>("FoodId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("FoodId"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("Calories")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("numeric(7,2)");
+
+                    b.Property<decimal>("Carbohydrates")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("numeric(7,2)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Fat")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("numeric(7,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<decimal>("Protein")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("numeric(7,2)");
+
+                    b.Property<string>("SearchName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.HasKey("FoodId");
+
+                    b.HasIndex("SearchName");
+
+                    b.ToTable("Foods", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            FoodId = 1,
+                            Active = true,
+                            Calories = 128m,
+                            Carbohydrates = 28.1m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.2m,
+                            Name = "Arroz branco cozido",
+                            Protein = 2.5m,
+                            SearchName = "ARROZ BRANCO COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 2,
+                            Active = true,
+                            Calories = 124m,
+                            Carbohydrates = 25.8m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 1.0m,
+                            Name = "Arroz integral cozido",
+                            Protein = 2.6m,
+                            SearchName = "ARROZ INTEGRAL COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 3,
+                            Active = true,
+                            Calories = 158m,
+                            Carbohydrates = 30.9m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.9m,
+                            Name = "Macarrão cozido",
+                            Protein = 5.8m,
+                            SearchName = "MACARRAO COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 4,
+                            Active = true,
+                            Calories = 52m,
+                            Carbohydrates = 11.9m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Batata inglesa cozida",
+                            Protein = 1.2m,
+                            SearchName = "BATATA INGLESA COZIDA"
+                        },
+                        new
+                        {
+                            FoodId = 5,
+                            Active = true,
+                            Calories = 77m,
+                            Carbohydrates = 18.4m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Batata-doce cozida",
+                            Protein = 0.6m,
+                            SearchName = "BATATA-DOCE COZIDA"
+                        },
+                        new
+                        {
+                            FoodId = 6,
+                            Active = true,
+                            Calories = 125m,
+                            Carbohydrates = 30.1m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.3m,
+                            Name = "Mandioca cozida",
+                            Protein = 0.6m,
+                            SearchName = "MANDIOCA COZIDA"
+                        },
+                        new
+                        {
+                            FoodId = 7,
+                            Active = true,
+                            Calories = 113m,
+                            Carbohydrates = 25.3m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.7m,
+                            Name = "Cuscuz de milho cozido",
+                            Protein = 2.2m,
+                            SearchName = "CUSCUZ DE MILHO COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 8,
+                            Active = true,
+                            Calories = 300m,
+                            Carbohydrates = 58.6m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 3.1m,
+                            Name = "Pão francês",
+                            Protein = 8.0m,
+                            SearchName = "PAO FRANCES"
+                        },
+                        new
+                        {
+                            FoodId = 9,
+                            Active = true,
+                            Calories = 253m,
+                            Carbohydrates = 49.9m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 3.7m,
+                            Name = "Pão de forma integral",
+                            Protein = 9.4m,
+                            SearchName = "PAO DE FORMA INTEGRAL"
+                        },
+                        new
+                        {
+                            FoodId = 10,
+                            Active = true,
+                            Calories = 394m,
+                            Carbohydrates = 66.6m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 8.5m,
+                            Name = "Aveia em flocos",
+                            Protein = 13.9m,
+                            SearchName = "AVEIA EM FLOCOS"
+                        },
+                        new
+                        {
+                            FoodId = 11,
+                            Active = true,
+                            Calories = 240m,
+                            Carbohydrates = 60.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.0m,
+                            Name = "Goma de tapioca",
+                            Protein = 0.0m,
+                            SearchName = "GOMA DE TAPIOCA"
+                        },
+                        new
+                        {
+                            FoodId = 12,
+                            Active = true,
+                            Calories = 420m,
+                            Carbohydrates = 66.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 13.0m,
+                            Name = "Granola",
+                            Protein = 10.0m,
+                            SearchName = "GRANOLA"
+                        },
+                        new
+                        {
+                            FoodId = 13,
+                            Active = true,
+                            Calories = 363m,
+                            Carbohydrates = 34.2m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 24.6m,
+                            Name = "Pão de queijo",
+                            Protein = 5.1m,
+                            SearchName = "PAO DE QUEIJO"
+                        },
+                        new
+                        {
+                            FoodId = 14,
+                            Active = true,
+                            Calories = 76m,
+                            Carbohydrates = 13.6m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.5m,
+                            Name = "Feijão carioca cozido",
+                            Protein = 4.8m,
+                            SearchName = "FEIJAO CARIOCA COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 15,
+                            Active = true,
+                            Calories = 77m,
+                            Carbohydrates = 14.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.5m,
+                            Name = "Feijão preto cozido",
+                            Protein = 4.5m,
+                            SearchName = "FEIJAO PRETO COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 16,
+                            Active = true,
+                            Calories = 93m,
+                            Carbohydrates = 16.3m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.5m,
+                            Name = "Lentilha cozida",
+                            Protein = 6.3m,
+                            SearchName = "LENTILHA COZIDA"
+                        },
+                        new
+                        {
+                            FoodId = 17,
+                            Active = true,
+                            Calories = 164m,
+                            Carbohydrates = 27.4m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 2.6m,
+                            Name = "Grão-de-bico cozido",
+                            Protein = 8.9m,
+                            SearchName = "GRAO-DE-BICO COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 18,
+                            Active = true,
+                            Calories = 159m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 2.5m,
+                            Name = "Peito de frango grelhado",
+                            Protein = 32.0m,
+                            SearchName = "PEITO DE FRANGO GRELHADO"
+                        },
+                        new
+                        {
+                            FoodId = 19,
+                            Active = true,
+                            Calories = 215m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 11.2m,
+                            Name = "Coxa de frango assada",
+                            Protein = 28.5m,
+                            SearchName = "COXA DE FRANGO ASSADA"
+                        },
+                        new
+                        {
+                            FoodId = 20,
+                            Active = true,
+                            Calories = 219m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 7.3m,
+                            Name = "Patinho bovino grelhado",
+                            Protein = 35.9m,
+                            SearchName = "PATINHO BOVINO GRELHADO"
+                        },
+                        new
+                        {
+                            FoodId = 21,
+                            Active = true,
+                            Calories = 212m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 10.9m,
+                            Name = "Carne moída refogada",
+                            Protein = 26.7m,
+                            SearchName = "CARNE MOIDA REFOGADA"
+                        },
+                        new
+                        {
+                            FoodId = 22,
+                            Active = true,
+                            Calories = 128m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 2.7m,
+                            Name = "Filé de tilápia grelhado",
+                            Protein = 26.2m,
+                            SearchName = "FILE DE TILAPIA GRELHADO"
+                        },
+                        new
+                        {
+                            FoodId = 23,
+                            Active = true,
+                            Calories = 229m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 14.0m,
+                            Name = "Salmão grelhado",
+                            Protein = 23.9m,
+                            SearchName = "SALMAO GRELHADO"
+                        },
+                        new
+                        {
+                            FoodId = 24,
+                            Active = true,
+                            Calories = 116m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.8m,
+                            Name = "Atum em lata (em água)",
+                            Protein = 25.5m,
+                            SearchName = "ATUM EM LATA (EM AGUA)"
+                        },
+                        new
+                        {
+                            FoodId = 25,
+                            Active = true,
+                            Calories = 210m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 6.4m,
+                            Name = "Lombo suíno assado",
+                            Protein = 35.7m,
+                            SearchName = "LOMBO SUINO ASSADO"
+                        },
+                        new
+                        {
+                            FoodId = 26,
+                            Active = true,
+                            Calories = 146m,
+                            Carbohydrates = 0.6m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 9.5m,
+                            Name = "Ovo de galinha cozido",
+                            Protein = 13.3m,
+                            SearchName = "OVO DE GALINHA COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 27,
+                            Active = true,
+                            Calories = 52m,
+                            Carbohydrates = 0.7m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.2m,
+                            Name = "Clara de ovo cozida",
+                            Protein = 10.9m,
+                            SearchName = "CLARA DE OVO COZIDA"
+                        },
+                        new
+                        {
+                            FoodId = 28,
+                            Active = true,
+                            Calories = 61m,
+                            Carbohydrates = 4.7m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 3.3m,
+                            Name = "Leite integral",
+                            Protein = 3.2m,
+                            SearchName = "LEITE INTEGRAL"
+                        },
+                        new
+                        {
+                            FoodId = 29,
+                            Active = true,
+                            Calories = 35m,
+                            Carbohydrates = 4.9m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Leite desnatado",
+                            Protein = 3.4m,
+                            SearchName = "LEITE DESNATADO"
+                        },
+                        new
+                        {
+                            FoodId = 30,
+                            Active = true,
+                            Calories = 51m,
+                            Carbohydrates = 1.9m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 3.0m,
+                            Name = "Iogurte natural",
+                            Protein = 4.1m,
+                            SearchName = "IOGURTE NATURAL"
+                        },
+                        new
+                        {
+                            FoodId = 31,
+                            Active = true,
+                            Calories = 264m,
+                            Carbohydrates = 3.2m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 20.2m,
+                            Name = "Queijo minas frescal",
+                            Protein = 17.4m,
+                            SearchName = "QUEIJO MINAS FRESCAL"
+                        },
+                        new
+                        {
+                            FoodId = 32,
+                            Active = true,
+                            Calories = 330m,
+                            Carbohydrates = 3.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 25.2m,
+                            Name = "Queijo muçarela",
+                            Protein = 22.6m,
+                            SearchName = "QUEIJO MUCARELA"
+                        },
+                        new
+                        {
+                            FoodId = 33,
+                            Active = true,
+                            Calories = 257m,
+                            Carbohydrates = 2.4m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 23.4m,
+                            Name = "Requeijão cremoso",
+                            Protein = 9.6m,
+                            SearchName = "REQUEIJAO CREMOSO"
+                        },
+                        new
+                        {
+                            FoodId = 34,
+                            Active = true,
+                            Calories = 400m,
+                            Carbohydrates = 8.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 6.0m,
+                            Name = "Whey protein (pó)",
+                            Protein = 80.0m,
+                            SearchName = "WHEY PROTEIN (PO)"
+                        },
+                        new
+                        {
+                            FoodId = 35,
+                            Active = true,
+                            Calories = 98m,
+                            Carbohydrates = 26.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Banana prata",
+                            Protein = 1.3m,
+                            SearchName = "BANANA PRATA"
+                        },
+                        new
+                        {
+                            FoodId = 36,
+                            Active = true,
+                            Calories = 56m,
+                            Carbohydrates = 15.2m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Maçã",
+                            Protein = 0.3m,
+                            SearchName = "MACA"
+                        },
+                        new
+                        {
+                            FoodId = 37,
+                            Active = true,
+                            Calories = 40m,
+                            Carbohydrates = 10.4m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Mamão papaia",
+                            Protein = 0.5m,
+                            SearchName = "MAMAO PAPAIA"
+                        },
+                        new
+                        {
+                            FoodId = 38,
+                            Active = true,
+                            Calories = 37m,
+                            Carbohydrates = 8.9m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Laranja",
+                            Protein = 1.0m,
+                            SearchName = "LARANJA"
+                        },
+                        new
+                        {
+                            FoodId = 39,
+                            Active = true,
+                            Calories = 30m,
+                            Carbohydrates = 6.8m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.3m,
+                            Name = "Morango",
+                            Protein = 0.9m,
+                            SearchName = "MORANGO"
+                        },
+                        new
+                        {
+                            FoodId = 40,
+                            Active = true,
+                            Calories = 96m,
+                            Carbohydrates = 6.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 8.4m,
+                            Name = "Abacate",
+                            Protein = 1.2m,
+                            SearchName = "ABACATE"
+                        },
+                        new
+                        {
+                            FoodId = 41,
+                            Active = true,
+                            Calories = 64m,
+                            Carbohydrates = 16.7m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.3m,
+                            Name = "Manga",
+                            Protein = 0.4m,
+                            SearchName = "MANGA"
+                        },
+                        new
+                        {
+                            FoodId = 42,
+                            Active = true,
+                            Calories = 53m,
+                            Carbohydrates = 13.6m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.2m,
+                            Name = "Uva",
+                            Protein = 0.7m,
+                            SearchName = "UVA"
+                        },
+                        new
+                        {
+                            FoodId = 43,
+                            Active = true,
+                            Calories = 11m,
+                            Carbohydrates = 1.7m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.2m,
+                            Name = "Alface",
+                            Protein = 1.3m,
+                            SearchName = "ALFACE"
+                        },
+                        new
+                        {
+                            FoodId = 44,
+                            Active = true,
+                            Calories = 15m,
+                            Carbohydrates = 3.1m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.2m,
+                            Name = "Tomate",
+                            Protein = 1.1m,
+                            SearchName = "TOMATE"
+                        },
+                        new
+                        {
+                            FoodId = 45,
+                            Active = true,
+                            Calories = 25m,
+                            Carbohydrates = 4.4m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.5m,
+                            Name = "Brócolis cozido",
+                            Protein = 2.1m,
+                            SearchName = "BROCOLIS COZIDO"
+                        },
+                        new
+                        {
+                            FoodId = 46,
+                            Active = true,
+                            Calories = 34m,
+                            Carbohydrates = 7.7m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.2m,
+                            Name = "Cenoura crua",
+                            Protein = 1.3m,
+                            SearchName = "CENOURA CRUA"
+                        },
+                        new
+                        {
+                            FoodId = 47,
+                            Active = true,
+                            Calories = 15m,
+                            Carbohydrates = 3.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.2m,
+                            Name = "Abobrinha cozida",
+                            Protein = 1.1m,
+                            SearchName = "ABOBRINHA COZIDA"
+                        },
+                        new
+                        {
+                            FoodId = 48,
+                            Active = true,
+                            Calories = 10m,
+                            Carbohydrates = 2.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Pepino",
+                            Protein = 0.9m,
+                            SearchName = "PEPINO"
+                        },
+                        new
+                        {
+                            FoodId = 49,
+                            Active = true,
+                            Calories = 884m,
+                            Carbohydrates = 0.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 100.0m,
+                            Name = "Azeite de oliva",
+                            Protein = 0.0m,
+                            SearchName = "AZEITE DE OLIVA"
+                        },
+                        new
+                        {
+                            FoodId = 50,
+                            Active = true,
+                            Calories = 726m,
+                            Carbohydrates = 0.1m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 82.4m,
+                            Name = "Manteiga",
+                            Protein = 0.4m,
+                            SearchName = "MANTEIGA"
+                        },
+                        new
+                        {
+                            FoodId = 51,
+                            Active = true,
+                            Calories = 589m,
+                            Carbohydrates = 20.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 50.0m,
+                            Name = "Pasta de amendoim",
+                            Protein = 25.0m,
+                            SearchName = "PASTA DE AMENDOIM"
+                        },
+                        new
+                        {
+                            FoodId = 52,
+                            Active = true,
+                            Calories = 606m,
+                            Carbohydrates = 18.7m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 54.0m,
+                            Name = "Amendoim torrado",
+                            Protein = 22.5m,
+                            SearchName = "AMENDOIM TORRADO"
+                        },
+                        new
+                        {
+                            FoodId = 53,
+                            Active = true,
+                            Calories = 643m,
+                            Carbohydrates = 15.1m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 63.5m,
+                            Name = "Castanha-do-pará",
+                            Protein = 14.5m,
+                            SearchName = "CASTANHA-DO-PARA"
+                        },
+                        new
+                        {
+                            FoodId = 54,
+                            Active = true,
+                            Calories = 309m,
+                            Carbohydrates = 84.0m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.0m,
+                            Name = "Mel",
+                            Protein = 0.0m,
+                            SearchName = "MEL"
+                        },
+                        new
+                        {
+                            FoodId = 55,
+                            Active = true,
+                            Calories = 387m,
+                            Carbohydrates = 99.5m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.0m,
+                            Name = "Açúcar refinado",
+                            Protein = 0.3m,
+                            SearchName = "ACUCAR REFINADO"
+                        },
+                        new
+                        {
+                            FoodId = 56,
+                            Active = true,
+                            Calories = 598m,
+                            Carbohydrates = 45.9m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 42.6m,
+                            Name = "Chocolate amargo 70%",
+                            Protein = 7.8m,
+                            SearchName = "CHOCOLATE AMARGO 70%"
+                        },
+                        new
+                        {
+                            FoodId = 57,
+                            Active = true,
+                            Calories = 9m,
+                            Carbohydrates = 1.5m,
+                            CreatedDate = new DateTime(2026, 11, 30, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Fat = 0.1m,
+                            Name = "Café sem açúcar",
+                            Protein = 0.7m,
+                            SearchName = "CAFE SEM ACUCAR"
+                        });
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.FoodLog", b =>
+                {
+                    b.Property<int>("FoodLogId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("FoodLogId"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MealType")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("numeric(7,2)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("FoodLogId");
+
+                    b.HasIndex("FoodId");
+
+                    b.HasIndex("UserId", "Date");
+
+                    b.ToTable("FoodLogs", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.Meal", b =>
+                {
+                    b.Property<int>("MealId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("MealId"));
+
+                    b.Property<int>("MealPlanId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MealType")
+                        .HasColumnType("integer");
+
+                    b.Property<TimeOnly?>("Time")
+                        .HasColumnType("time without time zone");
+
+                    b.HasKey("MealId");
+
+                    b.HasIndex("MealPlanId", "MealType")
+                        .IsUnique();
+
+                    b.ToTable("Meals", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.MealItem", b =>
+                {
+                    b.Property<int>("MealItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("MealItemId"));
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MealId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("numeric(7,2)");
+
+                    b.HasKey("MealItemId");
+
+                    b.HasIndex("FoodId");
+
+                    b.HasIndex("MealId");
+
+                    b.ToTable("MealItems", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.MealPlan", b =>
+                {
+                    b.Property<int>("MealPlanId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("MealPlanId"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("CalorieTarget")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CarbohydrateTarget")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("FatTarget")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<int>("ProteinTarget")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("MealPlanId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("\"Active\" = true");
+
+                    b.ToTable("MealPlans", (string)null);
+                });
+
             modelBuilder.Entity("TaFortin.Domain.Entities.User", b =>
                 {
                     b.Property<int>("UserId")
@@ -365,6 +1229,54 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("WorkoutSets", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.FoodLog", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.Food", null)
+                        .WithMany()
+                        .HasForeignKey("FoodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TaFortin.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.Meal", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.MealPlan", null)
+                        .WithMany()
+                        .HasForeignKey("MealPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.MealItem", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.Food", null)
+                        .WithMany()
+                        .HasForeignKey("FoodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TaFortin.Domain.Entities.Meal", null)
+                        .WithMany()
+                        .HasForeignKey("MealId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.MealPlan", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("TaFortin.Domain.Entities.UserProfile", b =>

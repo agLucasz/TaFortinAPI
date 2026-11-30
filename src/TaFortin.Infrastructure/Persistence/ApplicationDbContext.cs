@@ -19,6 +19,11 @@ namespace TaFortin.Infrastructure.Persistence
         public DbSet<WorkoutSession> WorkoutSessions => Set<WorkoutSession>();
         public DbSet<WorkoutSessionExercise> WorkoutSessionExercises => Set<WorkoutSessionExercise>();
         public DbSet<WorkoutSessionSet> WorkoutSessionSets => Set<WorkoutSessionSet>();
+        public DbSet<Food> Foods => Set<Food>();
+        public DbSet<MealPlan> MealPlans => Set<MealPlan>();
+        public DbSet<Meal> Meals => Set<Meal>();
+        public DbSet<MealItem> MealItems => Set<MealItem>();
+        public DbSet<FoodLog> FoodLogs => Set<FoodLog>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
