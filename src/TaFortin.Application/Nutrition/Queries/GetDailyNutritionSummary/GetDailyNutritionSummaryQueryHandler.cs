@@ -12,17 +12,20 @@ namespace TaFortin.Application.Nutrition.Queries.GetDailyNutritionSummary
     {
         private readonly IMealPlanRepository _mealPlanRepository;
         private readonly IFoodLogRepository _foodLogRepository;
+        private readonly IWaterLogRepository _waterLogRepository;
         private readonly IFoodRepository _foodRepository;
         private readonly IUserProfileRepository _userProfileRepository;
 
         public GetDailyNutritionSummaryQueryHandler(
             IMealPlanRepository mealPlanRepository,
             IFoodLogRepository foodLogRepository,
+            IWaterLogRepository waterLogRepository,
             IFoodRepository foodRepository,
             IUserProfileRepository userProfileRepository)
         {
             _mealPlanRepository = mealPlanRepository;
             _foodLogRepository = foodLogRepository;
+            _waterLogRepository = waterLogRepository;
             _foodRepository = foodRepository;
             _userProfileRepository = userProfileRepository;
         }
@@ -30,7 +33,9 @@ namespace TaFortin.Application.Nutrition.Queries.GetDailyNutritionSummary
         public async Task<DailyNutritionSummaryDto> Handle(GetDailyNutritionSummaryQuery request, CancellationToken cancellationToken)
         {
             var plan = await _mealPlanRepository.GetActiveByUserAsync(request.UserId, cancellationToken);
+            var profile = await _userProfileRepository.GetByUserIdAsync(request.UserId, cancellationToken);
             var logs = await _foodLogRepository.GetByUserAndDateAsync(request.UserId, request.Date, cancellationToken);
+            var waterLogs = await _waterLogRepository.GetByUserAndDateAsync(request.UserId, request.Date, cancellationToken);
 
             var plannedMeals = plan?.Meals ?? Array.Empty<(Meal Meal, IReadOnlyList<MealItem> Items)>();
 
@@ -65,20 +70,22 @@ namespace TaFortin.Application.Nutrition.Queries.GetDailyNutritionSummary
                 };
             }).ToList();
 
+            var targets = NutritionTargetsCalculator.Resolve(plan?.MealPlan, profile, request.Date);
+
             return new DailyNutritionSummaryDto
             {
                 Date = request.Date,
                 MealPlanId = plan?.MealPlan.MealPlanId,
-                Targets = plan?.MealPlan.ToTargetsDto() ?? await SuggestTargetsAsync(request, cancellationToken),
+                Targets = targets,
                 Consumed = Nutrients.Sum(logs.Select(log => NutritionMappings.NutrientsOf(log, foods))).ToDto(),
+                Water = new DailyWaterDto
+                {
+                    Consumed = waterLogs.Sum(log => log.Amount),
+                    Target = targets?.WaterTarget,
+                    Logs = waterLogs.Select(log => log.ToDto()).ToList()
+                },
                 Meals = meals
             };
-        }
-
-        private async Task<NutritionTargetsDto?> SuggestTargetsAsync(GetDailyNutritionSummaryQuery request, CancellationToken cancellationToken)
-        {
-            var userProfile = await _userProfileRepository.GetByUserIdAsync(request.UserId, cancellationToken);
-            return userProfile is null ? null : NutritionTargetsCalculator.Suggest(userProfile, request.Date);
         }
     }
 }

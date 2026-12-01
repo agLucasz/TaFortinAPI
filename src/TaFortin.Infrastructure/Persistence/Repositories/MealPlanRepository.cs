@@ -47,6 +47,7 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
             existing.ProteinTarget = mealPlan.ProteinTarget;
             existing.CarbohydrateTarget = mealPlan.CarbohydrateTarget;
             existing.FatTarget = mealPlan.FatTarget;
+            existing.WaterTarget = mealPlan.WaterTarget;
 
             var oldMeals = await _context.Meals
                 .Where(m => m.MealPlanId == existing.MealPlanId)

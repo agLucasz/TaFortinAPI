@@ -1,10 +1,13 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TaFortin.Application.Nutrition.Commands.CopyFoodLogs;
 using TaFortin.Application.Nutrition.Commands.DeleteFoodLog;
 using TaFortin.Application.Nutrition.Commands.LogFoodConsumption;
+using TaFortin.Application.Nutrition.Commands.UpdateFoodLog;
 using TaFortin.Application.Nutrition.DTOs;
 using TaFortin.Application.Nutrition.Queries.GetDailyNutritionSummary;
+using TaFortin.Application.Nutrition.Queries.GetNutritionHistory;
 
 namespace TaFortin.Api.Controllers
 {
@@ -49,6 +52,56 @@ namespace TaFortin.Api.Controllers
 
             var foodLogs = await _mediator.Send(command, cancellationToken);
             return Created($"/api/foodlogs/daily?date={command.Date:yyyy-MM-dd}", foodLogs);
+        }
+
+        /// <summary>Consumo por dia no período (até 92 dias), com médias e dias dentro da meta.</summary>
+        [HttpGet("history")]
+        [ProducesResponseType(typeof(NutritionHistoryDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<NutritionHistoryDto>> GetHistory(
+            [FromQuery] DateOnly from,
+            [FromQuery] DateOnly to,
+            CancellationToken cancellationToken)
+        {
+            var history = await _mediator.Send(
+                new GetNutritionHistoryQuery { UserId = GetUserId(), From = from, To = to },
+                cancellationToken);
+
+            return Ok(history);
+        }
+
+        /// <summary>Corrige a quantidade ou move o registro para outra refeição.</summary>
+        [HttpPut("{id:int}")]
+        [ProducesResponseType(typeof(FoodLogDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<FoodLogDto>> Update(
+            int id,
+            [FromBody] UpdateFoodLogCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.FoodLogId = id;
+            command.UserId = GetUserId();
+
+            var foodLog = await _mediator.Send(command, cancellationToken);
+            return Ok(foodLog);
+        }
+
+        /// <summary>Repete em outro dia uma refeição (ou o dia inteiro) já registrada.</summary>
+        [HttpPost("copy")]
+        [ProducesResponseType(typeof(IEnumerable<FoodLogDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<IEnumerable<FoodLogDto>>> Copy(
+            [FromBody] CopyFoodLogsCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.UserId = GetUserId();
+
+            var foodLogs = await _mediator.Send(command, cancellationToken);
+            return Ok(foodLogs);
         }
 
         [HttpDelete("{id:int}")]

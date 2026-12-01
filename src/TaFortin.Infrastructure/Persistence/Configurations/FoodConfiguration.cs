@@ -43,7 +43,25 @@ namespace TaFortin.Infrastructure.Persistence.Configurations
             builder.Property(x => x.CreatedDate)
                 .IsRequired();
 
+            builder.Property(x => x.Source)
+                .IsRequired();
+
+            builder.Property(x => x.ExternalId)
+                .HasMaxLength(50);
+
             builder.HasIndex(x => x.SearchName);
+
+            builder.HasIndex(x => x.UserId);
+
+            // Um produto do Open Food Facts é importado uma única vez.
+            builder.HasIndex(x => new { x.Source, x.ExternalId })
+                .IsUnique()
+                .HasFilter("\"ExternalId\" IS NOT NULL");
+
+            builder.HasOne<User>()
+                .WithMany()
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasData(FoodSeed.Foods);
         }

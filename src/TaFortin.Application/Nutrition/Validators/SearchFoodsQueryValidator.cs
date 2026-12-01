@@ -7,6 +7,10 @@ namespace TaFortin.Application.Nutrition.Validators
     {
         public SearchFoodsQueryValidator()
         {
+            RuleFor(x => x.UserId)
+                .GreaterThan(0)
+                .WithMessage("O usuário informado é inválido.");
+
             RuleFor(x => x.Search)
                 .MaximumLength(100)
                 .WithMessage("A busca deve ter no máximo 100 caracteres.");

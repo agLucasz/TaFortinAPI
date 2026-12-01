@@ -12,6 +12,8 @@ namespace TaFortin.Application.Nutrition.DTOs
 
         public NutrientsDto Consumed { get; set; } = new();
 
+        public DailyWaterDto Water { get; set; } = new();
+
         /// <summary>Refeições do plano mais as que só têm registros, na ordem do dia.</summary>
         public List<DailyMealDto> Meals { get; set; } = new();
     }

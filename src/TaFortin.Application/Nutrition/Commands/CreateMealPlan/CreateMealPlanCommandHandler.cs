@@ -39,7 +39,8 @@ namespace TaFortin.Application.Nutrition.Commands.CreateMealPlan
                 CalorieTarget = request.CalorieTarget,
                 ProteinTarget = request.ProteinTarget,
                 CarbohydrateTarget = request.CarbohydrateTarget,
-                FatTarget = request.FatTarget
+                FatTarget = request.FatTarget,
+                WaterTarget = request.WaterTarget
             };
 
             var meals = request.ToMeals();

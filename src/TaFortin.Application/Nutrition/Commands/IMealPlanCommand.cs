@@ -10,6 +10,7 @@ namespace TaFortin.Application.Nutrition.Commands
         int ProteinTarget { get; }
         int CarbohydrateTarget { get; }
         int FatTarget { get; }
+        int? WaterTarget { get; }
         List<CreateMealPlanMealItemCommand> Meals { get; }
     }
 }

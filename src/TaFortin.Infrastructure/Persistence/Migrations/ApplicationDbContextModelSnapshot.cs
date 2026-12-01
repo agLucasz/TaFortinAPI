@@ -93,6 +93,10 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
                     b.Property<decimal>("Fat")
                         .HasPrecision(7, 2)
                         .HasColumnType("numeric(7,2)");
@@ -111,9 +115,21 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                         .HasMaxLength(120)
                         .HasColumnType("character varying(120)");
 
+                    b.Property<int>("Source")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("FoodId");
 
                     b.HasIndex("SearchName");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("Source", "ExternalId")
+                        .IsUnique()
+                        .HasFilter("\"ExternalId\" IS NOT NULL");
 
                     b.ToTable("Foods", (string)null);
 
@@ -128,7 +144,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.2m,
                             Name = "Arroz branco cozido",
                             Protein = 2.5m,
-                            SearchName = "ARROZ BRANCO COZIDO"
+                            SearchName = "ARROZ BRANCO COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -140,7 +157,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 1.0m,
                             Name = "Arroz integral cozido",
                             Protein = 2.6m,
-                            SearchName = "ARROZ INTEGRAL COZIDO"
+                            SearchName = "ARROZ INTEGRAL COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -152,7 +170,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.9m,
                             Name = "Macarrão cozido",
                             Protein = 5.8m,
-                            SearchName = "MACARRAO COZIDO"
+                            SearchName = "MACARRAO COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -164,7 +183,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Batata inglesa cozida",
                             Protein = 1.2m,
-                            SearchName = "BATATA INGLESA COZIDA"
+                            SearchName = "BATATA INGLESA COZIDA",
+                            Source = 1
                         },
                         new
                         {
@@ -176,7 +196,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Batata-doce cozida",
                             Protein = 0.6m,
-                            SearchName = "BATATA-DOCE COZIDA"
+                            SearchName = "BATATA-DOCE COZIDA",
+                            Source = 1
                         },
                         new
                         {
@@ -188,7 +209,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.3m,
                             Name = "Mandioca cozida",
                             Protein = 0.6m,
-                            SearchName = "MANDIOCA COZIDA"
+                            SearchName = "MANDIOCA COZIDA",
+                            Source = 1
                         },
                         new
                         {
@@ -200,7 +222,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.7m,
                             Name = "Cuscuz de milho cozido",
                             Protein = 2.2m,
-                            SearchName = "CUSCUZ DE MILHO COZIDO"
+                            SearchName = "CUSCUZ DE MILHO COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -212,7 +235,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 3.1m,
                             Name = "Pão francês",
                             Protein = 8.0m,
-                            SearchName = "PAO FRANCES"
+                            SearchName = "PAO FRANCES",
+                            Source = 1
                         },
                         new
                         {
@@ -224,7 +248,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 3.7m,
                             Name = "Pão de forma integral",
                             Protein = 9.4m,
-                            SearchName = "PAO DE FORMA INTEGRAL"
+                            SearchName = "PAO DE FORMA INTEGRAL",
+                            Source = 1
                         },
                         new
                         {
@@ -236,7 +261,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 8.5m,
                             Name = "Aveia em flocos",
                             Protein = 13.9m,
-                            SearchName = "AVEIA EM FLOCOS"
+                            SearchName = "AVEIA EM FLOCOS",
+                            Source = 1
                         },
                         new
                         {
@@ -248,7 +274,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.0m,
                             Name = "Goma de tapioca",
                             Protein = 0.0m,
-                            SearchName = "GOMA DE TAPIOCA"
+                            SearchName = "GOMA DE TAPIOCA",
+                            Source = 1
                         },
                         new
                         {
@@ -260,7 +287,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 13.0m,
                             Name = "Granola",
                             Protein = 10.0m,
-                            SearchName = "GRANOLA"
+                            SearchName = "GRANOLA",
+                            Source = 1
                         },
                         new
                         {
@@ -272,7 +300,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 24.6m,
                             Name = "Pão de queijo",
                             Protein = 5.1m,
-                            SearchName = "PAO DE QUEIJO"
+                            SearchName = "PAO DE QUEIJO",
+                            Source = 1
                         },
                         new
                         {
@@ -284,7 +313,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.5m,
                             Name = "Feijão carioca cozido",
                             Protein = 4.8m,
-                            SearchName = "FEIJAO CARIOCA COZIDO"
+                            SearchName = "FEIJAO CARIOCA COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -296,7 +326,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.5m,
                             Name = "Feijão preto cozido",
                             Protein = 4.5m,
-                            SearchName = "FEIJAO PRETO COZIDO"
+                            SearchName = "FEIJAO PRETO COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -308,7 +339,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.5m,
                             Name = "Lentilha cozida",
                             Protein = 6.3m,
-                            SearchName = "LENTILHA COZIDA"
+                            SearchName = "LENTILHA COZIDA",
+                            Source = 1
                         },
                         new
                         {
@@ -320,7 +352,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 2.6m,
                             Name = "Grão-de-bico cozido",
                             Protein = 8.9m,
-                            SearchName = "GRAO-DE-BICO COZIDO"
+                            SearchName = "GRAO-DE-BICO COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -332,7 +365,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 2.5m,
                             Name = "Peito de frango grelhado",
                             Protein = 32.0m,
-                            SearchName = "PEITO DE FRANGO GRELHADO"
+                            SearchName = "PEITO DE FRANGO GRELHADO",
+                            Source = 1
                         },
                         new
                         {
@@ -344,7 +378,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 11.2m,
                             Name = "Coxa de frango assada",
                             Protein = 28.5m,
-                            SearchName = "COXA DE FRANGO ASSADA"
+                            SearchName = "COXA DE FRANGO ASSADA",
+                            Source = 1
                         },
                         new
                         {
@@ -356,7 +391,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 7.3m,
                             Name = "Patinho bovino grelhado",
                             Protein = 35.9m,
-                            SearchName = "PATINHO BOVINO GRELHADO"
+                            SearchName = "PATINHO BOVINO GRELHADO",
+                            Source = 1
                         },
                         new
                         {
@@ -368,7 +404,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 10.9m,
                             Name = "Carne moída refogada",
                             Protein = 26.7m,
-                            SearchName = "CARNE MOIDA REFOGADA"
+                            SearchName = "CARNE MOIDA REFOGADA",
+                            Source = 1
                         },
                         new
                         {
@@ -380,7 +417,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 2.7m,
                             Name = "Filé de tilápia grelhado",
                             Protein = 26.2m,
-                            SearchName = "FILE DE TILAPIA GRELHADO"
+                            SearchName = "FILE DE TILAPIA GRELHADO",
+                            Source = 1
                         },
                         new
                         {
@@ -392,7 +430,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 14.0m,
                             Name = "Salmão grelhado",
                             Protein = 23.9m,
-                            SearchName = "SALMAO GRELHADO"
+                            SearchName = "SALMAO GRELHADO",
+                            Source = 1
                         },
                         new
                         {
@@ -404,7 +443,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.8m,
                             Name = "Atum em lata (em água)",
                             Protein = 25.5m,
-                            SearchName = "ATUM EM LATA (EM AGUA)"
+                            SearchName = "ATUM EM LATA (EM AGUA)",
+                            Source = 1
                         },
                         new
                         {
@@ -416,7 +456,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 6.4m,
                             Name = "Lombo suíno assado",
                             Protein = 35.7m,
-                            SearchName = "LOMBO SUINO ASSADO"
+                            SearchName = "LOMBO SUINO ASSADO",
+                            Source = 1
                         },
                         new
                         {
@@ -428,7 +469,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 9.5m,
                             Name = "Ovo de galinha cozido",
                             Protein = 13.3m,
-                            SearchName = "OVO DE GALINHA COZIDO"
+                            SearchName = "OVO DE GALINHA COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -440,7 +482,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.2m,
                             Name = "Clara de ovo cozida",
                             Protein = 10.9m,
-                            SearchName = "CLARA DE OVO COZIDA"
+                            SearchName = "CLARA DE OVO COZIDA",
+                            Source = 1
                         },
                         new
                         {
@@ -452,7 +495,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 3.3m,
                             Name = "Leite integral",
                             Protein = 3.2m,
-                            SearchName = "LEITE INTEGRAL"
+                            SearchName = "LEITE INTEGRAL",
+                            Source = 1
                         },
                         new
                         {
@@ -464,7 +508,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Leite desnatado",
                             Protein = 3.4m,
-                            SearchName = "LEITE DESNATADO"
+                            SearchName = "LEITE DESNATADO",
+                            Source = 1
                         },
                         new
                         {
@@ -476,7 +521,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 3.0m,
                             Name = "Iogurte natural",
                             Protein = 4.1m,
-                            SearchName = "IOGURTE NATURAL"
+                            SearchName = "IOGURTE NATURAL",
+                            Source = 1
                         },
                         new
                         {
@@ -488,7 +534,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 20.2m,
                             Name = "Queijo minas frescal",
                             Protein = 17.4m,
-                            SearchName = "QUEIJO MINAS FRESCAL"
+                            SearchName = "QUEIJO MINAS FRESCAL",
+                            Source = 1
                         },
                         new
                         {
@@ -500,7 +547,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 25.2m,
                             Name = "Queijo muçarela",
                             Protein = 22.6m,
-                            SearchName = "QUEIJO MUCARELA"
+                            SearchName = "QUEIJO MUCARELA",
+                            Source = 1
                         },
                         new
                         {
@@ -512,7 +560,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 23.4m,
                             Name = "Requeijão cremoso",
                             Protein = 9.6m,
-                            SearchName = "REQUEIJAO CREMOSO"
+                            SearchName = "REQUEIJAO CREMOSO",
+                            Source = 1
                         },
                         new
                         {
@@ -524,7 +573,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 6.0m,
                             Name = "Whey protein (pó)",
                             Protein = 80.0m,
-                            SearchName = "WHEY PROTEIN (PO)"
+                            SearchName = "WHEY PROTEIN (PO)",
+                            Source = 1
                         },
                         new
                         {
@@ -536,7 +586,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Banana prata",
                             Protein = 1.3m,
-                            SearchName = "BANANA PRATA"
+                            SearchName = "BANANA PRATA",
+                            Source = 1
                         },
                         new
                         {
@@ -548,7 +599,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Maçã",
                             Protein = 0.3m,
-                            SearchName = "MACA"
+                            SearchName = "MACA",
+                            Source = 1
                         },
                         new
                         {
@@ -560,7 +612,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Mamão papaia",
                             Protein = 0.5m,
-                            SearchName = "MAMAO PAPAIA"
+                            SearchName = "MAMAO PAPAIA",
+                            Source = 1
                         },
                         new
                         {
@@ -572,7 +625,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Laranja",
                             Protein = 1.0m,
-                            SearchName = "LARANJA"
+                            SearchName = "LARANJA",
+                            Source = 1
                         },
                         new
                         {
@@ -584,7 +638,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.3m,
                             Name = "Morango",
                             Protein = 0.9m,
-                            SearchName = "MORANGO"
+                            SearchName = "MORANGO",
+                            Source = 1
                         },
                         new
                         {
@@ -596,7 +651,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 8.4m,
                             Name = "Abacate",
                             Protein = 1.2m,
-                            SearchName = "ABACATE"
+                            SearchName = "ABACATE",
+                            Source = 1
                         },
                         new
                         {
@@ -608,7 +664,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.3m,
                             Name = "Manga",
                             Protein = 0.4m,
-                            SearchName = "MANGA"
+                            SearchName = "MANGA",
+                            Source = 1
                         },
                         new
                         {
@@ -620,7 +677,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.2m,
                             Name = "Uva",
                             Protein = 0.7m,
-                            SearchName = "UVA"
+                            SearchName = "UVA",
+                            Source = 1
                         },
                         new
                         {
@@ -632,7 +690,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.2m,
                             Name = "Alface",
                             Protein = 1.3m,
-                            SearchName = "ALFACE"
+                            SearchName = "ALFACE",
+                            Source = 1
                         },
                         new
                         {
@@ -644,7 +703,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.2m,
                             Name = "Tomate",
                             Protein = 1.1m,
-                            SearchName = "TOMATE"
+                            SearchName = "TOMATE",
+                            Source = 1
                         },
                         new
                         {
@@ -656,7 +716,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.5m,
                             Name = "Brócolis cozido",
                             Protein = 2.1m,
-                            SearchName = "BROCOLIS COZIDO"
+                            SearchName = "BROCOLIS COZIDO",
+                            Source = 1
                         },
                         new
                         {
@@ -668,7 +729,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.2m,
                             Name = "Cenoura crua",
                             Protein = 1.3m,
-                            SearchName = "CENOURA CRUA"
+                            SearchName = "CENOURA CRUA",
+                            Source = 1
                         },
                         new
                         {
@@ -680,7 +742,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.2m,
                             Name = "Abobrinha cozida",
                             Protein = 1.1m,
-                            SearchName = "ABOBRINHA COZIDA"
+                            SearchName = "ABOBRINHA COZIDA",
+                            Source = 1
                         },
                         new
                         {
@@ -692,7 +755,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Pepino",
                             Protein = 0.9m,
-                            SearchName = "PEPINO"
+                            SearchName = "PEPINO",
+                            Source = 1
                         },
                         new
                         {
@@ -704,7 +768,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 100.0m,
                             Name = "Azeite de oliva",
                             Protein = 0.0m,
-                            SearchName = "AZEITE DE OLIVA"
+                            SearchName = "AZEITE DE OLIVA",
+                            Source = 1
                         },
                         new
                         {
@@ -716,7 +781,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 82.4m,
                             Name = "Manteiga",
                             Protein = 0.4m,
-                            SearchName = "MANTEIGA"
+                            SearchName = "MANTEIGA",
+                            Source = 1
                         },
                         new
                         {
@@ -728,7 +794,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 50.0m,
                             Name = "Pasta de amendoim",
                             Protein = 25.0m,
-                            SearchName = "PASTA DE AMENDOIM"
+                            SearchName = "PASTA DE AMENDOIM",
+                            Source = 1
                         },
                         new
                         {
@@ -740,7 +807,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 54.0m,
                             Name = "Amendoim torrado",
                             Protein = 22.5m,
-                            SearchName = "AMENDOIM TORRADO"
+                            SearchName = "AMENDOIM TORRADO",
+                            Source = 1
                         },
                         new
                         {
@@ -752,7 +820,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 63.5m,
                             Name = "Castanha-do-pará",
                             Protein = 14.5m,
-                            SearchName = "CASTANHA-DO-PARA"
+                            SearchName = "CASTANHA-DO-PARA",
+                            Source = 1
                         },
                         new
                         {
@@ -764,7 +833,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.0m,
                             Name = "Mel",
                             Protein = 0.0m,
-                            SearchName = "MEL"
+                            SearchName = "MEL",
+                            Source = 1
                         },
                         new
                         {
@@ -776,7 +846,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.0m,
                             Name = "Açúcar refinado",
                             Protein = 0.3m,
-                            SearchName = "ACUCAR REFINADO"
+                            SearchName = "ACUCAR REFINADO",
+                            Source = 1
                         },
                         new
                         {
@@ -788,7 +859,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 42.6m,
                             Name = "Chocolate amargo 70%",
                             Protein = 7.8m,
-                            SearchName = "CHOCOLATE AMARGO 70%"
+                            SearchName = "CHOCOLATE AMARGO 70%",
+                            Source = 1
                         },
                         new
                         {
@@ -800,7 +872,8 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                             Fat = 0.1m,
                             Name = "Café sem açúcar",
                             Protein = 0.7m,
-                            SearchName = "CAFE SEM ACUCAR"
+                            SearchName = "CAFE SEM ACUCAR",
+                            Source = 1
                         });
                 });
 
@@ -838,6 +911,462 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                     b.HasIndex("UserId", "Date");
 
                     b.ToTable("FoodLogs", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.FoodServing", b =>
+                {
+                    b.Property<int>("FoodServingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("FoodServingId"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.Property<int>("FoodId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(7, 2)
+                        .HasColumnType("numeric(7,2)");
+
+                    b.HasKey("FoodServingId");
+
+                    b.HasIndex("FoodId");
+
+                    b.ToTable("FoodServings", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            FoodServingId = 1,
+                            Description = "1 colher de sopa",
+                            FoodId = 1,
+                            Quantity = 25m
+                        },
+                        new
+                        {
+                            FoodServingId = 2,
+                            Description = "1 escumadeira",
+                            FoodId = 1,
+                            Quantity = 90m
+                        },
+                        new
+                        {
+                            FoodServingId = 3,
+                            Description = "1 colher de sopa",
+                            FoodId = 2,
+                            Quantity = 25m
+                        },
+                        new
+                        {
+                            FoodServingId = 4,
+                            Description = "1 escumadeira",
+                            FoodId = 2,
+                            Quantity = 90m
+                        },
+                        new
+                        {
+                            FoodServingId = 5,
+                            Description = "1 pegador",
+                            FoodId = 3,
+                            Quantity = 110m
+                        },
+                        new
+                        {
+                            FoodServingId = 6,
+                            Description = "1 unidade média",
+                            FoodId = 4,
+                            Quantity = 140m
+                        },
+                        new
+                        {
+                            FoodServingId = 7,
+                            Description = "1 unidade média",
+                            FoodId = 5,
+                            Quantity = 130m
+                        },
+                        new
+                        {
+                            FoodServingId = 8,
+                            Description = "1 pedaço médio",
+                            FoodId = 6,
+                            Quantity = 100m
+                        },
+                        new
+                        {
+                            FoodServingId = 9,
+                            Description = "1 fatia",
+                            FoodId = 7,
+                            Quantity = 100m
+                        },
+                        new
+                        {
+                            FoodServingId = 10,
+                            Description = "1 unidade",
+                            FoodId = 8,
+                            Quantity = 50m
+                        },
+                        new
+                        {
+                            FoodServingId = 11,
+                            Description = "1 fatia",
+                            FoodId = 9,
+                            Quantity = 25m
+                        },
+                        new
+                        {
+                            FoodServingId = 12,
+                            Description = "1 colher de sopa",
+                            FoodId = 10,
+                            Quantity = 15m
+                        },
+                        new
+                        {
+                            FoodServingId = 13,
+                            Description = "1 colher de sopa",
+                            FoodId = 11,
+                            Quantity = 15m
+                        },
+                        new
+                        {
+                            FoodServingId = 14,
+                            Description = "1 tapioca média",
+                            FoodId = 11,
+                            Quantity = 60m
+                        },
+                        new
+                        {
+                            FoodServingId = 15,
+                            Description = "1 colher de sopa",
+                            FoodId = 12,
+                            Quantity = 12m
+                        },
+                        new
+                        {
+                            FoodServingId = 16,
+                            Description = "1 unidade média",
+                            FoodId = 13,
+                            Quantity = 40m
+                        },
+                        new
+                        {
+                            FoodServingId = 17,
+                            Description = "1 concha",
+                            FoodId = 14,
+                            Quantity = 86m
+                        },
+                        new
+                        {
+                            FoodServingId = 18,
+                            Description = "1 concha",
+                            FoodId = 15,
+                            Quantity = 86m
+                        },
+                        new
+                        {
+                            FoodServingId = 19,
+                            Description = "1 concha",
+                            FoodId = 16,
+                            Quantity = 90m
+                        },
+                        new
+                        {
+                            FoodServingId = 20,
+                            Description = "1 colher de sopa",
+                            FoodId = 17,
+                            Quantity = 22m
+                        },
+                        new
+                        {
+                            FoodServingId = 21,
+                            Description = "1 filé médio",
+                            FoodId = 18,
+                            Quantity = 120m
+                        },
+                        new
+                        {
+                            FoodServingId = 22,
+                            Description = "1 unidade",
+                            FoodId = 19,
+                            Quantity = 90m
+                        },
+                        new
+                        {
+                            FoodServingId = 23,
+                            Description = "1 bife médio",
+                            FoodId = 20,
+                            Quantity = 100m
+                        },
+                        new
+                        {
+                            FoodServingId = 24,
+                            Description = "1 colher de sopa",
+                            FoodId = 21,
+                            Quantity = 25m
+                        },
+                        new
+                        {
+                            FoodServingId = 25,
+                            Description = "1 filé",
+                            FoodId = 22,
+                            Quantity = 120m
+                        },
+                        new
+                        {
+                            FoodServingId = 26,
+                            Description = "1 posta",
+                            FoodId = 23,
+                            Quantity = 150m
+                        },
+                        new
+                        {
+                            FoodServingId = 27,
+                            Description = "1 lata drenada",
+                            FoodId = 24,
+                            Quantity = 120m
+                        },
+                        new
+                        {
+                            FoodServingId = 28,
+                            Description = "1 fatia",
+                            FoodId = 25,
+                            Quantity = 100m
+                        },
+                        new
+                        {
+                            FoodServingId = 29,
+                            Description = "1 unidade",
+                            FoodId = 26,
+                            Quantity = 50m
+                        },
+                        new
+                        {
+                            FoodServingId = 30,
+                            Description = "1 clara",
+                            FoodId = 27,
+                            Quantity = 33m
+                        },
+                        new
+                        {
+                            FoodServingId = 31,
+                            Description = "1 copo (200 ml)",
+                            FoodId = 28,
+                            Quantity = 206m
+                        },
+                        new
+                        {
+                            FoodServingId = 32,
+                            Description = "1 copo (200 ml)",
+                            FoodId = 29,
+                            Quantity = 206m
+                        },
+                        new
+                        {
+                            FoodServingId = 33,
+                            Description = "1 pote",
+                            FoodId = 30,
+                            Quantity = 170m
+                        },
+                        new
+                        {
+                            FoodServingId = 34,
+                            Description = "1 fatia",
+                            FoodId = 31,
+                            Quantity = 30m
+                        },
+                        new
+                        {
+                            FoodServingId = 35,
+                            Description = "1 fatia",
+                            FoodId = 32,
+                            Quantity = 15m
+                        },
+                        new
+                        {
+                            FoodServingId = 36,
+                            Description = "1 colher de sopa",
+                            FoodId = 33,
+                            Quantity = 30m
+                        },
+                        new
+                        {
+                            FoodServingId = 37,
+                            Description = "1 scoop",
+                            FoodId = 34,
+                            Quantity = 30m
+                        },
+                        new
+                        {
+                            FoodServingId = 38,
+                            Description = "1 unidade",
+                            FoodId = 35,
+                            Quantity = 65m
+                        },
+                        new
+                        {
+                            FoodServingId = 39,
+                            Description = "1 unidade média",
+                            FoodId = 36,
+                            Quantity = 130m
+                        },
+                        new
+                        {
+                            FoodServingId = 40,
+                            Description = "1/2 unidade",
+                            FoodId = 37,
+                            Quantity = 155m
+                        },
+                        new
+                        {
+                            FoodServingId = 41,
+                            Description = "1 unidade",
+                            FoodId = 38,
+                            Quantity = 180m
+                        },
+                        new
+                        {
+                            FoodServingId = 42,
+                            Description = "1 unidade",
+                            FoodId = 39,
+                            Quantity = 12m
+                        },
+                        new
+                        {
+                            FoodServingId = 43,
+                            Description = "1 colher de sopa",
+                            FoodId = 40,
+                            Quantity = 30m
+                        },
+                        new
+                        {
+                            FoodServingId = 44,
+                            Description = "1 fatia",
+                            FoodId = 41,
+                            Quantity = 80m
+                        },
+                        new
+                        {
+                            FoodServingId = 45,
+                            Description = "10 bagos",
+                            FoodId = 42,
+                            Quantity = 50m
+                        },
+                        new
+                        {
+                            FoodServingId = 46,
+                            Description = "1 folha",
+                            FoodId = 43,
+                            Quantity = 10m
+                        },
+                        new
+                        {
+                            FoodServingId = 47,
+                            Description = "1 fatia",
+                            FoodId = 44,
+                            Quantity = 15m
+                        },
+                        new
+                        {
+                            FoodServingId = 48,
+                            Description = "1 unidade média",
+                            FoodId = 44,
+                            Quantity = 100m
+                        },
+                        new
+                        {
+                            FoodServingId = 49,
+                            Description = "1 ramo",
+                            FoodId = 45,
+                            Quantity = 30m
+                        },
+                        new
+                        {
+                            FoodServingId = 50,
+                            Description = "1 colher de sopa ralada",
+                            FoodId = 46,
+                            Quantity = 12m
+                        },
+                        new
+                        {
+                            FoodServingId = 51,
+                            Description = "1 colher de sopa",
+                            FoodId = 47,
+                            Quantity = 25m
+                        },
+                        new
+                        {
+                            FoodServingId = 52,
+                            Description = "1 fatia",
+                            FoodId = 48,
+                            Quantity = 10m
+                        },
+                        new
+                        {
+                            FoodServingId = 53,
+                            Description = "1 colher de sopa",
+                            FoodId = 49,
+                            Quantity = 13m
+                        },
+                        new
+                        {
+                            FoodServingId = 54,
+                            Description = "1 colher de chá",
+                            FoodId = 50,
+                            Quantity = 5m
+                        },
+                        new
+                        {
+                            FoodServingId = 55,
+                            Description = "1 colher de sopa",
+                            FoodId = 51,
+                            Quantity = 15m
+                        },
+                        new
+                        {
+                            FoodServingId = 56,
+                            Description = "1 punhado",
+                            FoodId = 52,
+                            Quantity = 30m
+                        },
+                        new
+                        {
+                            FoodServingId = 57,
+                            Description = "1 unidade",
+                            FoodId = 53,
+                            Quantity = 4m
+                        },
+                        new
+                        {
+                            FoodServingId = 58,
+                            Description = "1 colher de sopa",
+                            FoodId = 54,
+                            Quantity = 21m
+                        },
+                        new
+                        {
+                            FoodServingId = 59,
+                            Description = "1 colher de chá",
+                            FoodId = 55,
+                            Quantity = 5m
+                        },
+                        new
+                        {
+                            FoodServingId = 60,
+                            Description = "1 quadrado",
+                            FoodId = 56,
+                            Quantity = 10m
+                        },
+                        new
+                        {
+                            FoodServingId = 61,
+                            Description = "1 xícara (50 ml)",
+                            FoodId = 57,
+                            Quantity = 50m
+                        });
                 });
 
             modelBuilder.Entity("TaFortin.Domain.Entities.Meal", b =>
@@ -924,6 +1453,9 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("WaterTarget")
                         .HasColumnType("integer");
 
                     b.HasKey("MealPlanId");
@@ -1049,6 +1581,33 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("UserProfiles", (string)null);
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WaterLog", b =>
+                {
+                    b.Property<int>("WaterLogId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("WaterLogId"));
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("WaterLogId");
+
+                    b.HasIndex("UserId", "Date");
+
+                    b.ToTable("WaterLogs", (string)null);
                 });
 
             modelBuilder.Entity("TaFortin.Domain.Entities.Workout", b =>
@@ -1231,6 +1790,14 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                     b.ToTable("WorkoutSets", (string)null);
                 });
 
+            modelBuilder.Entity("TaFortin.Domain.Entities.Food", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
             modelBuilder.Entity("TaFortin.Domain.Entities.FoodLog", b =>
                 {
                     b.HasOne("TaFortin.Domain.Entities.Food", null)
@@ -1242,6 +1809,15 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                     b.HasOne("TaFortin.Domain.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.FoodServing", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.Food", null)
+                        .WithMany()
+                        .HasForeignKey("FoodId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -1284,6 +1860,15 @@ namespace TaFortin.Infrastructure.Persistence.Migrations
                     b.HasOne("TaFortin.Domain.Entities.User", null)
                         .WithOne()
                         .HasForeignKey("TaFortin.Domain.Entities.UserProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TaFortin.Domain.Entities.WaterLog", b =>
+                {
+                    b.HasOne("TaFortin.Domain.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

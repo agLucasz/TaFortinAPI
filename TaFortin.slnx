@@ -6,4 +6,7 @@
     <Project Path="src/TaFortin.Infrastructure/TaFortin.Infrastructure.csproj" />
     <Project Path="src/TaFortin.Shared/TaFortin.Shared.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TaFortin.UnitTests/TaFortin.UnitTests.csproj" />
+  </Folder>
 </Solution>

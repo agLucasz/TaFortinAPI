@@ -1,4 +1,5 @@
 using TaFortin.Domain.Entities;
+using TaFortin.Domain.Enums;
 using TaFortin.Shared.Extensions;
 
 namespace TaFortin.Infrastructure.Persistence.Seeds
@@ -86,6 +87,72 @@ namespace TaFortin.Infrastructure.Persistence.Seeds
             Create(57, "Café sem açúcar", 9m, 0.7m, 1.5m, 0.1m)
         };
 
+        /// <summary>Medidas caseiras do catálogo inicial (ids fixos pelo mesmo motivo dos alimentos).</summary>
+        public static IReadOnlyList<FoodServing> Servings { get; } = new[]
+        {
+            Serving(1, 1, "1 colher de sopa", 25m),
+            Serving(2, 1, "1 escumadeira", 90m),
+            Serving(3, 2, "1 colher de sopa", 25m),
+            Serving(4, 2, "1 escumadeira", 90m),
+            Serving(5, 3, "1 pegador", 110m),
+            Serving(6, 4, "1 unidade média", 140m),
+            Serving(7, 5, "1 unidade média", 130m),
+            Serving(8, 6, "1 pedaço médio", 100m),
+            Serving(9, 7, "1 fatia", 100m),
+            Serving(10, 8, "1 unidade", 50m),
+            Serving(11, 9, "1 fatia", 25m),
+            Serving(12, 10, "1 colher de sopa", 15m),
+            Serving(13, 11, "1 colher de sopa", 15m),
+            Serving(14, 11, "1 tapioca média", 60m),
+            Serving(15, 12, "1 colher de sopa", 12m),
+            Serving(16, 13, "1 unidade média", 40m),
+            Serving(17, 14, "1 concha", 86m),
+            Serving(18, 15, "1 concha", 86m),
+            Serving(19, 16, "1 concha", 90m),
+            Serving(20, 17, "1 colher de sopa", 22m),
+            Serving(21, 18, "1 filé médio", 120m),
+            Serving(22, 19, "1 unidade", 90m),
+            Serving(23, 20, "1 bife médio", 100m),
+            Serving(24, 21, "1 colher de sopa", 25m),
+            Serving(25, 22, "1 filé", 120m),
+            Serving(26, 23, "1 posta", 150m),
+            Serving(27, 24, "1 lata drenada", 120m),
+            Serving(28, 25, "1 fatia", 100m),
+            Serving(29, 26, "1 unidade", 50m),
+            Serving(30, 27, "1 clara", 33m),
+            Serving(31, 28, "1 copo (200 ml)", 206m),
+            Serving(32, 29, "1 copo (200 ml)", 206m),
+            Serving(33, 30, "1 pote", 170m),
+            Serving(34, 31, "1 fatia", 30m),
+            Serving(35, 32, "1 fatia", 15m),
+            Serving(36, 33, "1 colher de sopa", 30m),
+            Serving(37, 34, "1 scoop", 30m),
+            Serving(38, 35, "1 unidade", 65m),
+            Serving(39, 36, "1 unidade média", 130m),
+            Serving(40, 37, "1/2 unidade", 155m),
+            Serving(41, 38, "1 unidade", 180m),
+            Serving(42, 39, "1 unidade", 12m),
+            Serving(43, 40, "1 colher de sopa", 30m),
+            Serving(44, 41, "1 fatia", 80m),
+            Serving(45, 42, "10 bagos", 50m),
+            Serving(46, 43, "1 folha", 10m),
+            Serving(47, 44, "1 fatia", 15m),
+            Serving(48, 44, "1 unidade média", 100m),
+            Serving(49, 45, "1 ramo", 30m),
+            Serving(50, 46, "1 colher de sopa ralada", 12m),
+            Serving(51, 47, "1 colher de sopa", 25m),
+            Serving(52, 48, "1 fatia", 10m),
+            Serving(53, 49, "1 colher de sopa", 13m),
+            Serving(54, 50, "1 colher de chá", 5m),
+            Serving(55, 51, "1 colher de sopa", 15m),
+            Serving(56, 52, "1 punhado", 30m),
+            Serving(57, 53, "1 unidade", 4m),
+            Serving(58, 54, "1 colher de sopa", 21m),
+            Serving(59, 55, "1 colher de chá", 5m),
+            Serving(60, 56, "1 quadrado", 10m),
+            Serving(61, 57, "1 xícara (50 ml)", 50m)
+        };
+
         private static Food Create(int id, string name, decimal calories, decimal protein, decimal carbohydrates, decimal fat)
         {
             return new Food
@@ -97,9 +164,18 @@ namespace TaFortin.Infrastructure.Persistence.Seeds
                 Protein = protein,
                 Carbohydrates = carbohydrates,
                 Fat = fat,
+                Source = FoodSource.Catalog,
                 Active = true,
                 CreatedDate = SeedDate
             };
         }
+
+        private static FoodServing Serving(int id, int foodId, string description, decimal quantity) => new()
+        {
+            FoodServingId = id,
+            FoodId = foodId,
+            Description = description,
+            Quantity = quantity
+        };
     }
 }

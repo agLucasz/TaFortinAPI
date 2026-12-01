@@ -12,6 +12,9 @@ namespace TaFortin.Domain.Entities
         public int CarbohydrateTarget { get; set; } // g per day
         public int FatTarget { get; set; } // g per day
 
+        /// <summary>Meta de água em ml; <c>null</c> usa a sugerida pelo peso.</summary>
+        public int? WaterTarget { get; set; }
+
         public bool Active { get; set; } = true;
         public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
     }

@@ -41,6 +41,11 @@ namespace TaFortin.Application.Nutrition.Validators
                 .InclusiveBetween(0, 1000)
                 .WithMessage("A meta de gorduras deve estar entre 0 e 1000 g.");
 
+            RuleFor(x => x.WaterTarget)
+                .InclusiveBetween(500, 10000)
+                .When(x => x.WaterTarget is not null)
+                .WithMessage("A meta de água deve estar entre 500 e 10000 ml.");
+
             RuleFor(x => x.Meals)
                 .Cascade(CascadeMode.Stop)
                 .NotEmpty()
@@ -64,7 +69,7 @@ namespace TaFortin.Application.Nutrition.Validators
             }
 
             var foods = await _foodRepository.GetByIdsAsync(foodIds, cancellationToken);
-            return foodIds.All(id => foods.TryGetValue(id, out var food) && food.Active);
+            return foodIds.All(id => foods.TryGetValue(id, out var food) && food.IsAvailableTo(command.UserId));
         }
     }
 }

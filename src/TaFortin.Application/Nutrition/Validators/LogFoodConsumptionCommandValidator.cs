@@ -45,7 +45,7 @@ namespace TaFortin.Application.Nutrition.Validators
             });
         }
 
-        private async Task<bool> HaveExistingFoods(List<LogFoodItemCommand> items, CancellationToken cancellationToken)
+        private async Task<bool> HaveExistingFoods(LogFoodConsumptionCommand command, List<LogFoodItemCommand> items, CancellationToken cancellationToken)
         {
             var foodIds = items.Select(item => item.FoodId).Where(id => id > 0).Distinct().ToList();
             if (foodIds.Count == 0)
@@ -54,7 +54,7 @@ namespace TaFortin.Application.Nutrition.Validators
             }
 
             var foods = await _foodRepository.GetByIdsAsync(foodIds, cancellationToken);
-            return foodIds.All(id => foods.TryGetValue(id, out var food) && food.Active);
+            return foodIds.All(id => foods.TryGetValue(id, out var food) && food.IsAvailableTo(command.UserId));
         }
     }
 }

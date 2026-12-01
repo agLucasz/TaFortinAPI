@@ -17,6 +17,31 @@ namespace TaFortin.Application.Nutrition.Services
         /// <summary>Parcela das calorias que vem de gordura.</summary>
         private const decimal FatShare = 0.25m;
 
+        /// <summary>Água por dia: 35 ml por quilo, arredondado para 50 ml.</summary>
+        public static int SuggestWater(int weightInKilograms) =>
+            (int)(Math.Round(weightInKilograms * 35m / 50m, MidpointRounding.AwayFromZero) * 50m);
+
+        /// <summary>
+        /// Metas em vigor: as do plano (com a água sugerida pelo peso quando o plano não define) ou,
+        /// sem plano, as sugeridas pelo perfil; <c>null</c> sem plano nem perfil.
+        /// </summary>
+        public static NutritionTargetsDto? Resolve(MealPlan? mealPlan, UserProfile? profile, DateOnly today)
+        {
+            if (mealPlan is null)
+            {
+                return profile is null ? null : Suggest(profile, today);
+            }
+
+            return new NutritionTargetsDto
+            {
+                CalorieTarget = mealPlan.CalorieTarget,
+                ProteinTarget = mealPlan.ProteinTarget,
+                CarbohydrateTarget = mealPlan.CarbohydrateTarget,
+                FatTarget = mealPlan.FatTarget,
+                WaterTarget = mealPlan.WaterTarget ?? (profile is null ? null : SuggestWater(profile.CurrentWeight))
+            };
+        }
+
         public static NutritionTargetsDto Suggest(UserProfile profile, DateOnly today)
         {
             var age = AgeAt(DateOnly.FromDateTime(profile.BirthDate), today);
@@ -39,13 +64,15 @@ namespace TaFortin.Application.Nutrition.Services
                 CalorieTarget = roundedCalories,
                 ProteinTarget = protein,
                 CarbohydrateTarget = carbohydrates,
-                FatTarget = fat
+                FatTarget = fat,
+                WaterTarget = SuggestWater(profile.CurrentWeight)
             };
         }
 
         private static int Round(decimal value) => (int)Math.Round(value, MidpointRounding.AwayFromZero);
 
-        private static int AgeAt(DateOnly birthDate, DateOnly today)
+        /// <summary>Idade completa em <paramref name="today"/> (29/02 conta como 28/02 em anos não bissextos).</summary>
+        public static int AgeAt(DateOnly birthDate, DateOnly today)
         {
             var age = today.Year - birthDate.Year;
             var birthdayThisYear = new DateOnly(

@@ -2,9 +2,12 @@ using DnsClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using TaFortin.Application.AiCoach.Interfaces;
 using TaFortin.Application.Common.Interfaces;
 using TaFortin.Infrastructure.BackgroundServices;
+using TaFortin.Infrastructure.ExternalServices.Ai;
 using TaFortin.Infrastructure.ExternalServices.Email;
+using TaFortin.Infrastructure.ExternalServices.Nutrition;
 using TaFortin.Infrastructure.ExternalServices.ViaCep;
 using TaFortin.Infrastructure.ExternalServices.Wger;
 using TaFortin.Infrastructure.Persistence;
@@ -31,6 +34,7 @@ namespace TaFortin.Infrastructure.DependencyInjection
             services.AddScoped<IFoodRepository, FoodRepository>();
             services.AddScoped<IMealPlanRepository, MealPlanRepository>();
             services.AddScoped<IFoodLogRepository, FoodLogRepository>();
+            services.AddScoped<IWaterLogRepository, WaterLogRepository>();
 
             var viaCepSettings = configuration.GetSection(ViaCepSettings.SectionName).Get<ViaCepSettings>()
                 ?? new ViaCepSettings();
@@ -47,6 +51,22 @@ namespace TaFortin.Infrastructure.DependencyInjection
                 client.BaseAddress = new Uri(wgerSettings.BaseUrl);
                 client.Timeout = TimeSpan.FromSeconds(wgerSettings.TimeoutInSeconds);
             });
+
+            var openFoodFactsSettings = configuration.GetSection(OpenFoodFactsSettings.SectionName).Get<OpenFoodFactsSettings>()
+                ?? new OpenFoodFactsSettings();
+
+            services.AddSingleton(openFoodFactsSettings);
+            services.AddHttpClient<IOpenFoodFactsService, OpenFoodFactsService>(client =>
+            {
+                client.Timeout = TimeSpan.FromSeconds(openFoodFactsSettings.TimeoutInSeconds);
+                client.DefaultRequestHeaders.UserAgent.ParseAdd(openFoodFactsSettings.UserAgent);
+            });
+
+            var anthropicSettings = configuration.GetSection(AnthropicSettings.SectionName).Get<AnthropicSettings>()
+                ?? new AnthropicSettings();
+
+            services.AddSingleton(anthropicSettings);
+            services.AddSingleton<IMealPlanGenerator, ClaudeMealPlanGenerator>();
 
             services.AddSingleton<ILookupClient>(_ => new LookupClient(new LookupClientOptions
             {

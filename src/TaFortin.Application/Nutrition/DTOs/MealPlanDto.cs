@@ -8,6 +8,9 @@ namespace TaFortin.Application.Nutrition.DTOs
         public int ProteinTarget { get; set; }
         public int CarbohydrateTarget { get; set; }
         public int FatTarget { get; set; }
+
+        /// <summary>Meta de água em ml; <c>null</c> usa a sugerida pelo peso.</summary>
+        public int? WaterTarget { get; set; }
         public List<MealDto> Meals { get; set; } = new();
 
         /// <summary>Soma do que está planejado em todas as refeições.</summary>

@@ -24,6 +24,8 @@ namespace TaFortin.Infrastructure.Persistence
         public DbSet<Meal> Meals => Set<Meal>();
         public DbSet<MealItem> MealItems => Set<MealItem>();
         public DbSet<FoodLog> FoodLogs => Set<FoodLog>();
+        public DbSet<FoodServing> FoodServings => Set<FoodServing>();
+        public DbSet<WaterLog> WaterLogs => Set<WaterLog>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

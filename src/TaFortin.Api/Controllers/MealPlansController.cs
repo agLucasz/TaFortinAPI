@@ -1,12 +1,14 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using TaFortin.Application.AiCoach.Commands.GenerateMealPlan;
 using TaFortin.Application.Nutrition.Commands.CreateMealPlan;
 using TaFortin.Application.Nutrition.Commands.DeleteMealPlan;
 using TaFortin.Application.Nutrition.Commands.UpdateMealPlan;
 using TaFortin.Application.Nutrition.DTOs;
 using TaFortin.Application.Nutrition.Queries.GetMealPlan;
 using TaFortin.Application.Nutrition.Queries.GetSuggestedNutritionTargets;
+using TaFortin.Shared.Auth;
 
 namespace TaFortin.Api.Controllers
 {
@@ -71,6 +73,27 @@ namespace TaFortin.Api.Controllers
         {
             await _mediator.Send(new DeleteMealPlanCommand { UserId = GetUserId() }, cancellationToken);
             return NoContent();
+        }
+
+        /// <summary>
+        /// Sugere um plano alimentar com IA (Premium) usando o catálogo do usuário. Não salva: o app
+        /// abre o resultado no editor para revisão.
+        /// </summary>
+        [HttpPost("generate")]
+        [Authorize(Policy = AuthConstants.PremiumPolicy)]
+        [ProducesResponseType(typeof(MealPlanDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<ActionResult<MealPlanDto>> Generate(
+            [FromBody] GenerateMealPlanCommand command,
+            CancellationToken cancellationToken)
+        {
+            command.UserId = GetUserId();
+
+            var mealPlan = await _mediator.Send(command, cancellationToken);
+            return Ok(mealPlan);
         }
 
         /// <summary>Metas diárias sugeridas pelo perfil (peso, altura, idade, atividade e objetivo).</summary>

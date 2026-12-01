@@ -26,6 +26,33 @@ namespace TaFortin.Infrastructure.Persistence.Repositories
                 .FirstOrDefaultAsync(f => f.FoodLogId == foodLogId, cancellationToken);
         }
 
+        public async Task<FoodLog?> UpdateAsync(FoodLog foodLog, CancellationToken cancellationToken = default)
+        {
+            var existing = await _context.FoodLogs.FirstOrDefaultAsync(f => f.FoodLogId == foodLog.FoodLogId, cancellationToken);
+
+            if (existing is null)
+            {
+                return null;
+            }
+
+            existing.Quantity = foodLog.Quantity;
+            existing.MealType = foodLog.MealType;
+
+            await _context.SaveChangesAsync(cancellationToken);
+
+            return existing;
+        }
+
+        public async Task<IReadOnlyList<FoodLog>> GetByUserAndPeriodAsync(int userId, DateOnly from, DateOnly to, CancellationToken cancellationToken = default)
+        {
+            return await _context.FoodLogs
+                .AsNoTracking()
+                .Where(f => f.UserId == userId && f.Date >= from && f.Date <= to)
+                .OrderBy(f => f.Date)
+                .ThenBy(f => f.FoodLogId)
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task DeleteAsync(int foodLogId, CancellationToken cancellationToken = default)
         {
             var foodLog = await _context.FoodLogs.FirstOrDefaultAsync(f => f.FoodLogId == foodLogId, cancellationToken);

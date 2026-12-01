@@ -1,3 +1,4 @@
+using TaFortin.Application.Common.Models;
 using TaFortin.Application.Nutrition.DTOs;
 using TaFortin.Domain.Entities;
 using TaFortin.Domain.ValueObjects;
@@ -15,14 +16,32 @@ namespace TaFortin.Application.Nutrition.Mappings
             Fat = Math.Round(nutrients.Fat, 1)
         };
 
-        public static FoodDto ToDto(this Food food) => new()
+        public static FoodDto ToDto(this Food food, int userId, IReadOnlyList<FoodServing>? servings = null) => new()
         {
             FoodId = food.FoodId,
             Name = food.Name,
+            Source = food.Source,
+            IsCustom = food.UserId is not null && food.UserId == userId,
             Calories = food.Calories,
             Protein = food.Protein,
             Carbohydrates = food.Carbohydrates,
-            Fat = food.Fat
+            Fat = food.Fat,
+            Servings = (servings ?? Array.Empty<FoodServing>())
+                .OrderBy(serving => serving.Quantity)
+                .Select(serving => new FoodServingDto
+                {
+                    FoodServingId = serving.FoodServingId,
+                    Description = serving.Description,
+                    Quantity = serving.Quantity
+                })
+                .ToList()
+        };
+
+        public static ExternalFoodDto ToDto(this OpenFoodFactsSearchHit hit) => new()
+        {
+            ExternalId = hit.Code,
+            Name = hit.Name,
+            Brand = hit.Brand
         };
 
         public static Nutrients NutrientsOf(MealItem item, IReadOnlyDictionary<int, Food> foods) =>
@@ -64,6 +83,7 @@ namespace TaFortin.Application.Nutrition.Mappings
                 ProteinTarget = mealPlan.ProteinTarget,
                 CarbohydrateTarget = mealPlan.CarbohydrateTarget,
                 FatTarget = mealPlan.FatTarget,
+                WaterTarget = mealPlan.WaterTarget,
                 Meals = meals
                     .OrderBy(item => item.Meal.MealType)
                     .Select(item => new MealDto
@@ -81,12 +101,21 @@ namespace TaFortin.Application.Nutrition.Mappings
             };
         }
 
+        public static WaterLogDto ToDto(this WaterLog waterLog) => new()
+        {
+            WaterLogId = waterLog.WaterLogId,
+            Amount = waterLog.Amount,
+            Date = waterLog.Date,
+            CreatedDate = waterLog.CreatedDate
+        };
+
         public static NutritionTargetsDto ToTargetsDto(this MealPlan mealPlan) => new()
         {
             CalorieTarget = mealPlan.CalorieTarget,
             ProteinTarget = mealPlan.ProteinTarget,
             CarbohydrateTarget = mealPlan.CarbohydrateTarget,
-            FatTarget = mealPlan.FatTarget
+            FatTarget = mealPlan.FatTarget,
+            WaterTarget = mealPlan.WaterTarget
         };
     }
 }
